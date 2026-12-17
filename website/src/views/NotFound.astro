@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { getDict } from "../i18n";
+import { localePath, type Lang } from "../lib/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<Base lang={lang} page="notFound">
+  <section class="grid min-h-[80dvh] place-items-center px-5 pt-24">
+    <div class="ruled relative w-full max-w-xl rotate-[-1.5deg] rounded-3xl border border-line px-8 py-14 pl-20 shadow-[0_30px_60px_-30px_rgba(80,60,20,.35)]">
+      <p class="font-hand text-[88px] font-bold leading-none text-[#24407a]">404</p>
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight">{t.notFound.title}</h1>
+      <p class="mt-2 text-muted">{t.notFound.body}</p>
+      <a href={localePath(lang, "/")} class="mt-8 inline-flex rounded-full bg-emerald px-5 py-3 font-semibold text-white hover:bg-emerald-2">{t.notFound.home}</a>
+      <span class="absolute right-8 top-10 rotate-[-12deg] rounded-md border-2 border-ruby px-2 py-0.5 text-sm font-extrabold uppercase tracking-wider text-ruby">{lang === "bn" ? "হারিয়ে গেছে" : "Missing"}</span>
+    </div>
+  </section>
+</Base>

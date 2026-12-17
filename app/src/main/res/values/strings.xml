@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dharer Hisab</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_people">People</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_add_record">Add record</string>
+    <string name="action_back">Back</string>
+
+    <!-- Empty states (Phase 0 placeholders, replaced as each screen is built) -->
+    <string name="home_empty_title">No records yet</string>
+    <string name="home_empty_body">Tap \"Add record\" to note money you lent or borrowed.</string>
+    <string name="people_empty_title">No people yet</string>
+    <string name="people_empty_body">People you lend to or borrow from will appear here.</string>
+    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_body">Every record and repayment will appear here.</string>
+
+    <!-- Settings -->
+    <string name="settings_section_language">Language</string>
+    <string name="settings_section_theme">Theme</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_about_disclaimer">Dharer Hisab is a personal record book. It does not lend, transfer or collect money.</string>
+
+    <!-- Phase 3: core screens -->
+    <string name="action_add_person">Add person</string>
+    <string name="action_add_repayment">Add repayment</string>
+    <string name="action_pay_full">Paid in full</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_unarchive">Unarchive</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_more">More options</string>
+    <string name="action_pick_date">Pick a date</string>
+    <string name="action_clear_date">Clear date</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="direction_lent">I lent</string>
+    <string name="direction_borrowed">I borrowed</string>
+    <string name="status_active">Active</string>
+    <string name="status_partially_paid">Partially paid</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_settled">Settled</string>
+    <string name="balance_to_receive">You will receive</string>
+    <string name="balance_to_pay">You will pay</string>
+    <string name="balance_receive_short">To receive %1$s</string>
+    <string name="balance_pay_short">To pay %1$s</string>
+    <string name="balance_none">No outstanding balance</string>
+    <string name="home_section_recent">Recent transactions</string>
+    <string name="people_search_hint">Search by name</string>
+    <string name="people_filter_archived">Archived</string>
+    <string name="people_no_matches_title">No one found</string>
+    <string name="people_no_matches_body">Try a different name.</string>
+    <string name="people_no_archived_title">No archived people</string>
+    <string name="people_no_archived_body">People you archive appear here. Their records are kept.</string>
+    <string name="person_add_title">Add person</string>
+    <string name="person_edit_title">Edit person</string>
+    <string name="person_field_name">Name</string>
+    <string name="person_field_phone">Phone number</string>
+    <string name="person_field_email">Email</string>
+    <string name="person_archived_label">Archived</string>
+    <string name="person_archived_message">Person archived</string>
+    <string name="person_unarchived_message">Person restored from archive</string>
+    <string name="person_delete_title">Delete person?</string>
+    <string name="person_delete_body">%1$s will be removed. This can\'t be undone.</string>
+    <string name="person_deleted_message">Person deleted</string>
+    <string name="person_records_title">Records</string>
+    <string name="person_no_records">No records with this person yet.</string>
+    <string name="filter_all">All</string>
+    <string name="filter_lent">Lent</string>
+    <string name="filter_borrowed">Borrowed</string>
+    <string name="debt_add_title">Add record</string>
+    <string name="debt_edit_title">Edit record</string>
+    <string name="debt_form_more_details">More details (due date, category, notes)</string>
+    <string name="debt_form_new_person_hint">A new person will be added</string>
+    <string name="debt_form_locked_hint">Direction and currency can\'t be changed after a repayment is recorded.</string>
+    <string name="due_in_one_week">In 1 week</string>
+    <string name="due_in_one_month">In 1 month</string>
+    <string name="field_person">Person</string>
+    <string name="field_amount">Amount</string>
+    <string name="field_currency">Currency</string>
+    <string name="field_transaction_date">Transaction date</string>
+    <string name="field_due_date">Due date</string>
+    <string name="field_category">Category</string>
+    <string name="field_description">Description</string>
+    <string name="field_description_hint">What was it for? (optional)</string>
+    <string name="field_notes">Notes</string>
+    <string name="field_note">Note</string>
+    <string name="field_optional">Optional</string>
+    <string name="field_original_amount">Original amount</string>
+    <string name="field_repaid">Repaid</string>
+    <string name="field_remaining">Remaining balance</string>
+    <string name="field_repayment_date">Repayment date</string>
+    <string name="field_method">Payment method</string>
+    <string name="category_none">None</string>
+    <string name="category_family">Family</string>
+    <string name="category_personal">Personal</string>
+    <string name="category_business">Business</string>
+    <string name="category_medical">Medical</string>
+    <string name="category_education">Education</string>
+    <string name="category_emergency">Emergency</string>
+    <string name="category_other">Other</string>
+    <string name="method_cash">Cash</string>
+    <string name="method_bkash">bKash</string>
+    <string name="method_nagad">Nagad</string>
+    <string name="method_rocket">Rocket</string>
+    <string name="method_bank">Bank</string>
+    <string name="method_other">Other</string>
+    <string name="debt_due_on">Due %1$s</string>
+    <string name="debt_section_details">Details</string>
+    <string name="debt_section_repayments">Repayment history</string>
+    <string name="debt_no_repayments">No repayments yet</string>
+    <string name="debt_open_person">Open person</string>
+    <string name="debt_delete_title">Delete this record?</string>
+    <string name="debt_delete_body">The record and its repayments will be removed. You can undo this right after.</string>
+    <string name="debt_deleted_message">Record deleted</string>
+    <string name="debt_archived_message">Record archived</string>
+    <string name="debt_unarchived_message">Record restored from archive</string>
+    <string name="repayment_add_title">Add repayment</string>
+    <string name="repayment_edit_title">Edit repayment</string>
+    <string name="repayment_available">Remaining: %1$s</string>
+    <string name="repayment_remaining_after">Remaining after this: %1$s</string>
+    <string name="repayment_fill_full">Full remaining amount</string>
+    <string name="repayment_delete_title">Delete repayment</string>
+    <string name="repayment_delete_body">Delete the repayment of %1$s on %2$s?</string>
+    <string name="repayment_deleted_message">Repayment deleted</string>
+    <string name="repayment_restore_failed">Couldn\'t undo: it would be more than the remaining balance.</string>
+    <string name="error_required">This is required</string>
+    <string name="error_too_long">This is too long</string>
+    <string name="error_person_required">Choose a person or type a name</string>
+    <string name="error_phone_invalid">Enter a valid phone number</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_amount_invalid">Enter a valid amount, for example 1500 or 1500.50</string>
+    <string name="error_amount_not_positive">Amount must be more than zero</string>
+    <string name="error_amount_too_large">Amount is too large</string>
+    <string name="error_amount_decimals">Too many decimal places for this currency</string>
+    <string name="error_currency_unsupported">Choose a currency from the list</string>
+    <string name="error_date_future">Date can\'t be in the future</string>
+    <string name="error_due_before_date">Due date can\'t be before the transaction date</string>
+    <string name="error_repayment_before_date">Repayment can\'t be before the transaction date</string>
+    <string name="error_date_after_repayment">Date can\'t be after the first repayment</string>
+    <string name="error_exceeds_remaining">More than the remaining balance</string>
+    <string name="error_below_repaid">Can\'t be less than what has already been repaid</string>
+    <string name="error_locked_by_repayments">Can\'t be changed after a repayment is recorded</string>
+    <string name="error_person_not_found">This person no longer exists</string>
+    <string name="error_debt_not_found">This record no longer exists</string>
+    <string name="error_repayment_not_found">This repayment no longer exists</string>
+    <string name="error_person_has_records">This person has records, so they can\'t be deleted. Archive them instead.</string>
+    <string name="error_debt_not_settled">Only fully repaid records can be archived</string>
+    <plurals name="active_records">
+        <item quantity="one">%1$s active record</item>
+        <item quantity="other">%1$s active records</item>
+    </plurals>
+
+    <!-- Redesign: Home from the design canvas -->
+    <string name="home_net_positive">You will get back</string>
+    <string name="home_net_negative">You will pay</string>
+    <string name="home_net_even">Everything is even: nothing to receive or pay</string>
+    <string name="home_more_currencies">Other currencies are shown separately below.</string>
+    <string name="balance_receive_caption">%1$s back of %2$s lent</string>
+    <string name="balance_pay_caption">%1$s paid of %2$s borrowed</string>
+    <string name="home_section_due">Due soon</string>
+    <string name="action_see_all">See all</string>
+    <string name="due_owes">%1$s owes %2$s</string>
+    <string name="due_you_owe">You owe %1$s %2$s</string>
+    <string name="due_today">%1$s, due today</string>
+    <string name="action_remind">Remind</string>
+    <string name="remind_chooser">Send a reminder</string>
+    <string name="remind_message_due">Hi %1$s, a friendly reminder about the %2$s, due on %3$s. Thank you!</string>
+    <string name="remind_message">Hi %1$s, a friendly reminder about the %2$s. Thank you!</string>
+    <string name="activity_lent">Lent to %1$s</string>
+    <string name="activity_borrowed">Borrowed from %1$s</string>
+    <string name="activity_received">Received from %1$s</string>
+    <string name="activity_paid">Paid to %1$s</string>
+    <string name="activity_sub_owes">%1$s, owes %2$s</string>
+    <string name="activity_sub_still_owes">%1$s, still owes %2$s</string>
+    <string name="activity_sub_you_owe">%1$s, you owe %2$s</string>
+    <string name="activity_sub_you_still_owe">%1$s, you still owe %2$s</string>
+    <string name="activity_sub_settled">%1$s, settled</string>
+    <string name="home_section_monthly">Monthly overview</string>
+    <string name="chart_in_thousands">In thousands</string>
+    <string name="legend_lent">Lent</string>
+    <string name="legend_borrowed">Borrowed</string>
+    <string name="chart_cd_title">Lent and borrowed by month</string>
+    <string name="chart_cd_month">%1$s: lent %2$s, borrowed %3$s</string>
+    <string name="cd_money_out">Money out</string>
+    <string name="cd_money_in">Money in</string>
+    <plurals name="due_days_late">
+        <item quantity="one">%1$s, %2$s day late</item>
+        <item quantity="other">%1$s, %2$s days late</item>
+    </plurals>
+    <plurals name="due_days_left">
+        <item quantity="one">%1$s, %2$s day left</item>
+        <item quantity="other">%1$s, %2$s days left</item>
+    </plurals>
+    <string name="home_repaid_percent">%1$s%% repaid so far</string>
+    <string name="home_section_balance">Your balance</string>
+    <string name="home_balance_link">People</string>
+    <string name="action_see_more">See more</string>
+
+    <!-- Phase 4: history and reminders -->
+    <string name="history_search_hint">Search by name, description or note</string>
+    <string name="history_filter_repayments">Repayments</string>
+    <string name="history_sort_newest">Show newest first</string>
+    <string name="history_sort_oldest">Show oldest first</string>
+    <string name="history_no_matches_title">Nothing matches</string>
+    <string name="history_no_matches_body">Try other words or remove some filters.</string>
+    <string name="history_clear_filters">Clear search and filters</string>
+    <string name="reminders_title">Reminders</string>
+    <string name="reminders_remind_me">Remind me</string>
+    <string name="reminders_default_summary">1 day before, on the due date, then every 3 days if late</string>
+    <string name="reminders_notifications_off">Notifications are off, so reminders can\'t appear.</string>
+    <string name="action_turn_on">Turn on</string>
+    <string name="reminders_before_due">Before the due date</string>
+    <string name="reminders_on_due_date">On the due date</string>
+    <string name="reminders_overdue_every">If late, remind every</string>
+    <string name="reminders_no_due_date">Add a due date to this record to get due-date reminders.</string>
+    <string name="reminders_follow_up">Extra follow-up date</string>
+    <string name="reminders_off">Off</string>
+    <string name="settings_reminders_switch">Due-date reminders</string>
+    <string name="settings_reminders_switch_hint">Private notifications on this phone only. Nobody else is contacted.</string>
+    <string name="settings_reminder_time">Reminder time</string>
+    <string name="settings_notification_settings">Notification settings</string>
+    <string name="home_notifications_off">Notifications are off, so your reminders can\'t appear.</string>
+    <string name="channel_due_name">Upcoming and due today</string>
+    <string name="channel_due_description">Reminders before and on a due date</string>
+    <string name="channel_overdue_name">Overdue</string>
+    <string name="channel_overdue_description">Reminders after a due date has passed</string>
+    <string name="notif_title_owes_you">%1$s owes you %2$s</string>
+    <string name="notif_title_you_owe">You owe %1$s %2$s</string>
+    <string name="notif_due_today">Due today</string>
+    <string name="notif_follow_up">Follow-up reminder</string>
+    <string name="notif_public_text">You have a payment reminder</string>
+    <string name="notif_action_snooze">Remind tomorrow</string>
+    <plurals name="day_count">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <plurals name="notif_overdue">
+        <item quantity="one">%1$s day late (due %2$s)</item>
+        <item quantity="other">%1$s days late (due %2$s)</item>
+    </plurals>
+    <plurals name="notif_due_soon">
+        <item quantity="one">Due in %1$s day (%2$s)</item>
+        <item quantity="other">Due in %1$s days (%2$s)</item>
+    </plurals>
+
+    <!-- Phase 5: settings, backup, welcome, privacy -->
+    <string name="settings_section_money">Currency and numbers</string>
+    <string name="settings_default_currency">Main currency</string>
+    <string name="settings_digits">Digits</string>
+    <string name="settings_grouping">Number grouping</string>
+    <string name="grouping_lakh">%1$s (lakh)</string>
+    <string name="grouping_international">%1$s (international)</string>
+    <string name="digits_auto">Same as the language</string>
+    <string name="digits_bangla">Bangla (১২৩)</string>
+    <string name="digits_english">English (123)</string>
+    <string name="settings_section_data">Your data</string>
+    <string name="settings_backup">Back up</string>
+    <string name="settings_backup_hint">Save a copy of all records to a file you choose</string>
+    <string name="settings_restore">Restore from backup</string>
+    <string name="settings_restore_hint">Replace the records on this phone with a backup</string>
+    <string name="settings_export">Export to spreadsheet (CSV)</string>
+    <string name="settings_export_hint">Opens in Excel or Google Sheets</string>
+    <string name="settings_data_warning">Your records are stored only on this phone. If you uninstall the app or lose the phone without a backup, they cannot be recovered.</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_save_failed">Couldn\'t save the backup. Try another place.</string>
+    <string name="export_saved">Export saved</string>
+    <string name="export_failed">Couldn\'t save the export.</string>
+    <string name="restore_done">Backup restored</string>
+    <string name="restore_failed">Couldn\'t restore. Your records were not changed.</string>
+    <string name="restore_not_a_backup">This isn\'t a Dharer Hisab backup file.</string>
+    <string name="restore_newer_version">This backup was made by a newer version of the app. Update the app first.</string>
+    <string name="restore_damaged">This backup file is damaged or was changed, so it can\'t be used.</string>
+    <string name="restore_invalid">This backup contains data the app can\'t accept.</string>
+    <string name="restore_too_large">This file is too large to be a backup.</string>
+    <string name="restore_confirm_title">Replace all records?</string>
+    <string name="restore_confirm_body">This backup has %1$s. All records on this phone will be replaced by it. A safety copy of your current records is kept on this phone first.</string>
+    <string name="restore_confirm_action">Replace and restore</string>
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_updated">Last updated: 15 December 2026</string>
+    <string name="licences_title">Open-source licences</string>
+    <string name="licences_intro">Dharer Hisab is built with these free and open-source components. Thank you to their authors.</string>
+    <string name="action_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_step">Step %1$s of %2$s</string>
+    <string name="onboarding_tagline">A simple, private record of money you lend and borrow.</string>
+    <string name="onboarding_choose_language">Choose your language</string>
+    <string name="onboarding_currency_title">Your main currency</string>
+    <string name="onboarding_currency_body">New records use this currency. You can pick another one for any record, or change this later in Settings.</string>
+    <string name="onboarding_privacy_title">Your records stay with you</string>
+    <string name="onboarding_point_local">Everything is saved only on this phone.</string>
+    <string name="onboarding_point_no_account">No account, no ads, no internet. Nothing is sent anywhere, and the app never contacts the people in your records.</string>
+    <string name="onboarding_point_backup">If you uninstall the app or lose your phone, records are lost unless you back them up. Use Settings › Back up regularly.</string>
+    <string name="privacy_contact_heading">Contact</string>
+    <string name="privacy_contact">Questions or requests: %1$s</string>
+    <plurals name="count_people">
+        <item quantity="one">%1$s person</item>
+        <item quantity="other">%1$s people</item>
+    </plurals>
+    <plurals name="count_records">
+        <item quantity="one">%1$s record</item>
+        <item quantity="other">%1$s records</item>
+    </plurals>
+    <plurals name="count_repayments">
+        <item quantity="one">%1$s repayment</item>
+        <item quantity="other">%1$s repayments</item>
+    </plurals>
+    <string-array name="privacy_policy">
+        <item>## Summary</item>
+        <item>Dharer Hisab is a personal record book for money you lend and borrow. Your records stay on your phone. The app has no account, no advertising, no analytics and no internet access.</item>
+        <item>## What the app stores</item>
+        <item>The people you add (a name and, only if you enter them, a phone number, email and notes), your records and repayments, reminder settings, and app preferences such as language and theme. All of it is stored only on this phone, in the app\'s private storage.</item>
+        <item>## What the app does not do</item>
+        <item>The app does not collect, send, sell or share your data. It cannot connect to the internet. It does not read your contacts, photos or files. It never contacts the people in your records: reminders are notifications shown only to you, and the Remind button only opens your phone\'s share menu so that you can send a message yourself.</item>
+        <item>## Backups and exports</item>
+        <item>When you choose Back up or Export, the app writes a file to the place you pick, such as your phone or a cloud drive. Where that file goes and who can see it is your choice. If Android backup is turned on for your Google account, Android may include this app\'s data in that backup under Google\'s privacy policy; you can turn this off in your phone\'s settings.</item>
+        <item>## Deleting your data</item>
+        <item>Uninstalling the app or clearing its storage deletes all records from the phone. Without a backup they cannot be recovered. Backup files you saved elsewhere are not deleted automatically; delete them yourself if you no longer want them.</item>
+        <item>## Notifications</item>
+        <item>If you turn on reminders, the app asks for permission to show notifications. You can turn reminders off at any time in Settings.</item>
+        <item>## Children</item>
+        <item>The app is meant for adults and is not directed at children.</item>
+        <item>## Changes to this policy</item>
+        <item>If this policy changes, the new version will be published in the app and on its web page with a new date.</item>
+    </string-array>
+
+    <!-- Phase 6: reminder help for battery savers -->
+    <string name="battery_help_title">Reminders not arriving?</string>
+    <string name="battery_help_intro">Some phones stop apps in the background to save battery, which can delay or block reminders. These steps let Dharer Hisab run its daily check. Menu names differ a little between phone models.</string>
+    <string name="battery_help_your_phone">YOUR PHONE</string>
+    <string name="battery_help_other_phones">Other phones</string>
+    <string name="battery_help_open_settings">Open battery settings</string>
+    <string name="battery_help_open_app_info">Open app info</string>
+    <string name="battery_steps_xiaomi">Settings › Apps › Manage apps › Dharer Hisab: turn on Autostart, and set Battery saver to \"No restrictions\".</string>
+    <string name="battery_steps_oppo">Settings › Battery › More settings › Optimise battery use (or App battery management) › Dharer Hisab: choose \"Don\'t optimise\" or allow background activity. Turn on Auto launch too if your phone has it.</string>
+    <string name="battery_steps_vivo">Settings › Battery › Background power consumption management › Dharer Hisab: allow high background power use. Turn on Autostart in i Manager too if your phone has it.</string>
+    <string name="battery_steps_samsung">Settings › Apps › Dharer Hisab › Battery: choose \"Unrestricted\". Also check that the app is not in Sleeping apps or Deep sleeping apps (Settings › Battery › Background usage limits).</string>
+    <string name="battery_steps_other">Settings › Apps › Dharer Hisab › Battery: allow background use, or choose \"Unrestricted\" or \"Don\'t optimise\".</string>
+</resources>

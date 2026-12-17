@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language names are always shown in their own language, so they are not translated. -->
+<resources>
+    <string name="language_name_en" translatable="false">English</string>
+    <string name="language_name_bn" translatable="false">বাংলা</string>
+    <string name="language_short_en" translatable="false">EN</string>
+    <!-- TODO before release: replace with the public support email shown on the Play listing. -->
+    <string name="support_email" translatable="false">zbinsaifullah@gmail.com</string>
+</resources>

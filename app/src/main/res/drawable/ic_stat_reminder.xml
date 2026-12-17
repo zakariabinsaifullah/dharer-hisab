@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icon: the app's ledger book as a white silhouette with the arrows cut out. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="54"
+    android:viewportHeight="54">
+    <group android:translateX="-27" android:translateY="-27">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M37,27H73A6,6 0 0 1 79,33V75A6,6 0 0 1 73,81H37A6,6 0 0 1 31,75V33A6,6 0 0 1 37,27Z M48,41.5H63V36L72,44.5L63,53V47.5H48A3,3 0 0 1 48,41.5Z M70,60.5H55V55L46,63.5L55,72V66.5H70A3,3 0 0 0 70,60.5Z M40,27h2v54h-2z" />
+    </group>
+</vector>

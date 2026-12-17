@@ -1,0 +1,18 @@
+---
+interface Props { size?: number; class?: string }
+const { size = 36, class: cls = "" } = Astro.props;
+---
+<svg width={size} height={size} viewBox="18 18 72 72" class={cls} aria-hidden="true">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16A577" /><stop offset="1" stop-color="#0A684C" />
+    </linearGradient>
+  </defs>
+  <rect x="18" y="18" width="72" height="72" rx="17" fill="url(#logo-bg)" />
+  <path fill="#000" fill-opacity=".16" d="M39,31H75A6,6 0 0 1 81,37V79A6,6 0 0 1 75,85H39A6,6 0 0 1 33,79V37A6,6 0 0 1 39,31Z" />
+  <path fill="#fff" d="M37,27H73A6,6 0 0 1 79,33V75A6,6 0 0 1 73,81H37A6,6 0 0 1 31,75V33A6,6 0 0 1 37,27Z" />
+  <path fill="#CDEFE0" d="M37,27H40V81H37A6,6 0 0 1 31,75V33A6,6 0 0 1 37,27Z" />
+  <path fill="#9FDDC3" d="M40,27h2v54h-2z" />
+  <path fill="#0B7D5A" d="M48,41.5H63V36L72,44.5L63,53V47.5H48A3,3 0 0 1 48,41.5Z" />
+  <path fill="#F29A2E" d="M70,60.5H55V55L46,63.5L55,72V66.5H70A3,3 0 0 0 70,60.5Z" />
+</svg>

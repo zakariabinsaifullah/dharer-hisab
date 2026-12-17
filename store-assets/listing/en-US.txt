@@ -1,0 +1,37 @@
+=== TITLE (max 30) ===
+Dharer Hisab: Lending Ledger
+=== SHORT DESCRIPTION (max 80) ===
+Track money you lend and borrow, with reminders. Bangla and English. No ads.
+=== FULL DESCRIPTION (max 4000) ===
+Dharer Hisab (ধারের হিসাব) is a simple, private record book for money you lend to friends and family, and money you borrow from them. It replaces the back page of your notebook: write down who owes whom, tick off repayments as they come, and get a quiet reminder before a due date.
+
+Everything stays on your phone. There is no account to create, no advertising, no tracking, and the app does not even ask for internet access.
+
+WHAT YOU CAN DO
+• Record money you lent or borrowed, with the person, amount, date, due date, category and notes
+• Add repayments as they come, in full or in parts, with how each one was paid: cash, bKash, Nagad, bank and more
+• See at a glance what you will get back and what you have to pay, with progress for each record
+• Statuses update themselves: Active, Partially paid, Settled and Overdue
+• One page per person with everything between you and the net balance
+• History of every record and repayment, grouped by month, with search and filters
+• Reminders a day before the due date, on the day, and every few days while overdue. Add a repayment or push the reminder to tomorrow straight from the notification
+• Remind someone politely: the app prepares a short message and opens your share menu. You choose whether to send it
+• A monthly chart of money lent and borrowed
+
+MADE FOR BANGLADESH
+• Fully in Bangla and English, switch any time from the Home screen
+• Bangla digits (৳১২,৫০০) or English digits, lakh grouping (1,00,000) or international
+• Taka by default, other currencies when you need them
+
+YOUR DATA, YOUR CONTROL
+• No account, no ads, no analytics, no internet permission
+• Back up to a single file on your phone or Google Drive. Restore shows a preview first and keeps a safety copy of your current data
+• Export your records and repayments to a spreadsheet (CSV) that opens in Excel or Google Sheets, Bangla text intact
+• Light and dark theme
+
+Dharer Hisab is a record-keeping tool. It does not lend money, take payments or move money between people.
+
+Questions or ideas? Write to zbinsaifullah@gmail.com
+User guide and privacy policy: https://dharer-hisab.devzakaria.com
+=== RELEASE NOTES v1 (max 500) ===
+First release: record lending and borrowing, partial repayments, reminders, history and search, backup and restore, CSV export, Bangla and English.

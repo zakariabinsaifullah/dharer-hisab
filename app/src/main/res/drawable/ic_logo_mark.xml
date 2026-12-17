@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app logo: the launcher icon as a rounded green tile. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path android:pathData="M16,0H56A16,16 0 0 1 72,16V56A16,16 0 0 1 56,72H16A16,16 0 0 1 0,56V16A16,16 0 0 1 16,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="72"
+                android:endY="72"
+                android:startColor="#16A577"
+                android:endColor="#0A684C" />
+        </aapt:attr>
+    </path>
+    <group android:translateX="-18" android:translateY="-18">
+        <path android:fillColor="#FFFFFF" android:pathData="M37,27H73A6,6 0 0 1 79,33V75A6,6 0 0 1 73,81H37A6,6 0 0 1 31,75V33A6,6 0 0 1 37,27Z" />
+        <path android:fillColor="#CDEFE0" android:pathData="M37,27H40V81H37A6,6 0 0 1 31,75V33A6,6 0 0 1 37,27Z" />
+        <path android:fillColor="#9FDDC3" android:pathData="M40,27h2v54h-2z" />
+        <path android:fillColor="#0B7D5A" android:pathData="M48,41.5H63V36L72,44.5L63,53V47.5H48A3,3 0 0 1 48,41.5Z" />
+        <path android:fillColor="#F29A2E" android:pathData="M70,60.5H55V55L46,63.5L55,72V66.5H70A3,3 0 0 0 70,60.5Z" />
+    </group>
+</vector>

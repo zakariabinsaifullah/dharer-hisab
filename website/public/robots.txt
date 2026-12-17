@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dharer-hisab.devzakaria.com/sitemap-index.xml

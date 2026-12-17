@@ -1,0 +1,113 @@
+---
+import Base from "../layouts/Base.astro";
+import { getDict } from "../i18n";
+import { bnDigits, localePath, mailto, SITE, type Lang } from "../lib/site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const d = t.docs;
+const n = (x: number) => (lang === "bn" ? bnDigits(x) : String(x));
+---
+<Base lang={lang} page="docs">
+  <section class="border-b border-line bg-white pt-32 pb-14">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald">{d.kicker}</p>
+      <h1 class="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">{d.title}</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{d.intro}</p>
+      <label class="mt-9 flex max-w-xl items-center gap-3 rounded-2xl border border-line bg-paper px-4 py-3.5 transition focus-within:border-emerald focus-within:bg-white focus-within:shadow-[0_0_0_4px_#dcf2e7]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-muted" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+        <span class="sr-only">{d.search}</span>
+        <input id="doc-search" type="search" placeholder={d.search} autocomplete="off" class="w-full bg-transparent text-[17px] outline-none focus-visible:outline-none placeholder:text-muted/70" />
+        <kbd class="hidden rounded-md border border-line bg-white px-2 py-0.5 text-xs text-muted sm:block">/</kbd>
+      </label>
+    </div>
+  </section>
+
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[250px_1fr]">
+    <aside class="hidden lg:block">
+      <nav class="sticky top-24" aria-label={d.onThisPage}>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{d.onThisPage}</p>
+        <ol id="toc" class="mt-4 space-y-0.5 border-l border-line">
+          {d.sections.map((s) => (
+            <li><a href={`#${s.id}`} data-toc={s.id} class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-[14.5px] text-muted transition hover:text-ink data-[active]:border-emerald data-[active]:font-semibold data-[active]:text-emerald-deep">{s.title}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="min-w-0 max-w-3xl">
+      <p id="no-results" hidden class="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-muted">
+        {d.noResults} <a href={localePath(lang, "/contact/")} class="font-semibold text-emerald underline">{t.nav.contact}</a>
+      </p>
+      {d.sections.map((s, si) => (
+        <section id={s.id} data-doc class="scroll-mt-24 border-b border-line py-10 first:pt-0 last:border-0">
+          <h2 class="flex items-baseline gap-3 font-display text-[28px] font-bold tracking-tight">
+            <span class="num text-base font-semibold text-emerald/60">{n(si + 1).padStart(2, lang === "bn" ? "০" : "0")}</span>
+            <a href={`#${s.id}`} class="hover:text-emerald">{s.title}</a>
+          </h2>
+          <div class="mt-5 space-y-5 text-[17px] leading-[1.75] text-ink-2">
+            {s.blocks.map((b) =>
+              "p" in b ? <p>{b.p}</p>
+              : "steps" in b ? (
+                <ol class="space-y-3">
+                  {b.steps.map((st, i) => (
+                    <li class="flex gap-4"><span class="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-mint text-sm font-bold text-emerald-deep num">{n(i + 1)}</span><span>{st}</span></li>
+                  ))}
+                </ol>
+              )
+              : "list" in b ? (
+                <ul class="space-y-2.5">
+                  {b.list.map((it) => <li class="flex gap-3"><span class="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-emerald"></span><span>{it}</span></li>)}
+                </ul>
+              )
+              : <p class="flex gap-3 rounded-2xl border border-emerald/15 bg-mint/50 p-4 text-[16px] text-emerald-deep"><svg class="mt-1 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z" /></svg><span>{b.tip}</span></p>
+            )}
+          </div>
+        </section>
+      ))}
+
+      <div class="mt-10 flex flex-col items-start gap-4 rounded-3xl bg-emerald-deep p-8 text-white sm:flex-row sm:items-center">
+        <div class="flex-1">
+          <h2 class="font-display text-2xl font-bold">{d.stillStuck}</h2>
+          <p class="mt-1 text-mint/80">{d.stillStuckBody}</p>
+        </div>
+        <a href={mailto(lang === "bn" ? "ধারের হিসাব: সাহায্য দরকার" : "Dharer Hisab: help needed")} class="rounded-full bg-white px-5 py-3 font-semibold text-emerald-deep transition hover:bg-mint">{SITE.email}</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const input = document.getElementById("doc-search") as HTMLInputElement;
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-doc]"));
+  const empty = document.getElementById("no-results")!;
+  const toc = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc]"));
+  // Bangla digits and English digits should match each other.
+  const norm = (s: string) => s.toLowerCase().replace(/[০-৯]/g, (c) => String("০১২৩৪৫৬৭৮৯".indexOf(c)));
+  const texts = sections.map((s) => norm(s.textContent ?? ""));
+
+  input.addEventListener("input", () => {
+    const words = norm(input.value).trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    sections.forEach((s, i) => {
+      const hit = words.every((w) => texts[i].includes(w));
+      s.hidden = !hit;
+      toc[i].parentElement!.hidden = !hit;
+      if (hit) shown++;
+    });
+    empty.hidden = shown > 0;
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+  });
+
+  // Highlight the section being read.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      toc.forEach((a) => a.toggleAttribute("data-active", a.dataset.toc === e.target.id));
+    }
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  sections.forEach((s) => io.observe(s));
+</script>

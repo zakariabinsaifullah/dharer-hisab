@@ -1,0 +1,82 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { getDict } from "../i18n";
+import { localePath, SITE, type Lang } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+  page: "home" | "docs" | "privacy" | "contact" | "notFound";
+}
+const { lang, page } = Astro.props;
+const t = getDict(lang);
+const meta = t.meta[page];
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const alt = (l: Lang) => new URL(localePath(l, path), SITE.url).href;
+
+const jsonLd = page === "home" ? {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "Dharer Hisab",
+  alternateName: "ধারের হিসাব",
+  operatingSystem: "Android 8.0+",
+  applicationCategory: "FinanceApplication",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "BDT" },
+  inLanguage: ["en", "bn"],
+  url: SITE.url,
+} : null;
+---
+<!doctype html>
+<html lang={lang === "bn" ? "bn" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={canonical} />
+    {page !== "notFound" && (
+      <>
+        <link rel="alternate" hreflang="en" href={alt("en")} />
+        <link rel="alternate" hreflang="bn" href={alt("bn")} />
+        <link rel="alternate" hreflang="x-default" href={alt("en")} />
+      </>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <meta name="theme-color" content="#f4f2ea" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dharer Hisab" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", SITE.url).href} />
+    <meta property="og:locale" content={lang === "bn" ? "bn_BD" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {page === "notFound" && <meta name="robots" content="noindex" />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="min-h-dvh overflow-x-clip">
+    <a href="#main" class="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t.nav.skip}</a>
+    <Nav lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import Lenis from "lenis";
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) {
+        const lenis = new Lenis({ lerp: 0.11, anchors: { offset: -72 } });
+        const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+      // Fade sections in as they enter the screen.
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }, { rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

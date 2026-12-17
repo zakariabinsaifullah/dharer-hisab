@@ -1,0 +1,217 @@
+---
+import Base from "../layouts/Base.astro";
+import HeroDemo from "../components/home/HeroDemo";
+import KhataScroll from "../components/home/KhataScroll";
+import Features from "../components/home/Features";
+import Screens from "../components/home/Screens";
+import Faq from "../components/home/Faq";
+import { getDict } from "../i18n";
+import { bnDigits, localePath, mailto, type Lang } from "../lib/site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const p = (to: string) => localePath(lang, to);
+const n = (x: string | number) => (lang === "bn" ? bnDigits(x) : String(x));
+const joinHref = mailto(t.tester.subject, t.tester.mailBody);
+---
+<Base lang={lang} page="home">
+  <!-- HERO -->
+  <section class="grain relative overflow-hidden pt-28 sm:pt-32">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 size-[640px] rounded-full bg-[radial-gradient(closest-side,#bfe9d3,transparent)] opacity-70"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -left-52 top-80 size-[520px] rounded-full bg-[radial-gradient(closest-side,#fde3c2,transparent)] opacity-60"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:pb-28">
+      <div>
+        <p class="hero-in inline-flex items-center gap-2 rounded-full border border-emerald/20 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-emerald-deep backdrop-blur" style="--d:0ms">
+          <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-bright opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-emerald"></span></span>
+          {t.hero.eyebrow}
+        </p>
+        <h1 class="mt-7 font-display text-[clamp(2.75rem,7vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-balance">
+          <span class="hero-in block" style="--d:80ms">{t.hero.titleA}</span>
+          <span class="hero-in relative inline-block text-emerald" style="--d:180ms">
+            {t.hero.titleB}
+            <svg class="scribble absolute -bottom-3 left-0 w-full" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 9 C 60 2, 120 13, 180 6 S 270 4, 298 8" fill="none" stroke="#f29a2e" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </span>
+        </h1>
+        <p class="hero-in mt-8 max-w-xl text-lg leading-relaxed text-ink-2/85 sm:text-xl" style="--d:280ms">{t.hero.sub}</p>
+        <div class="hero-in mt-9 flex flex-wrap items-center gap-3" style="--d:380ms">
+          <a href="#join" class="group inline-flex items-center gap-2 rounded-full bg-emerald px-6 py-3.5 text-base font-semibold text-white shadow-[0_12px_30px_-12px_rgba(11,125,90,.8)] transition hover:-translate-y-0.5 hover:bg-emerald-2">
+            {t.hero.ctaPrimary}
+            <svg class="transition group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+          <a href="#features" class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-6 py-3.5 text-base font-semibold transition hover:border-ink/40">{t.hero.ctaSecondary}</a>
+        </div>
+        <p class="hero-in mt-6 text-sm text-muted" style="--d:460ms">{t.hero.note}</p>
+      </div>
+      <HeroDemo client:load t={t.hero.demo} lang={lang} />
+    </div>
+  </section>
+
+  <!-- FACTS MARQUEE -->
+  <section aria-label={t.nav.features} class="overflow-hidden border-y border-line bg-white py-5">
+    <div class="flex w-max animate-marquee gap-10 pr-10 hover:[animation-play-state:paused]">
+      {[...t.facts, ...t.facts].map((f, i) => (
+        <span class="flex items-center gap-10 whitespace-nowrap font-display text-xl font-semibold tracking-tight text-ink-2" aria-hidden={i >= t.facts.length ? "true" : undefined}>
+          {f}<span class="text-sun">✦</span>
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <!-- NOTEBOOK → LEDGER -->
+  <section aria-labelledby="khata-title" class="relative">
+    <h2 id="khata-title" class="sr-only">{t.khata.title}</h2>
+    <KhataScroll client:visible t={t.khata} lang={lang} />
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="scroll-mt-20 py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald">{t.features.kicker}</p>
+          <h2 class="mt-4 max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl">{t.features.title}</h2>
+        </div>
+      </div>
+      <div class="mt-14">
+        <Features client:visible t={t.features} demo={t.hero.demo} lang={lang} settled={t.khata.settledStamp} />
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="overflow-hidden bg-[#e9efe9] py-24 sm:py-28">
+    <div class="reveal mx-auto mb-12 flex max-w-7xl flex-col gap-4 px-5 sm:px-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald">{t.screens.kicker}</p>
+        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">{t.screens.title}</h2>
+      </div>
+      <p class="text-muted">{t.screens.sub}</p>
+    </div>
+    <div>
+      <Screens client:visible items={t.screens.items} prevLabel={lang === "bn" ? "আগের স্ক্রিন" : "Previous screen"} nextLabel={lang === "bn" ? "পরের স্ক্রিন" : "Next screen"} />
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" class="grain relative scroll-mt-16 overflow-hidden bg-emerald-deep py-24 text-white sm:py-32">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-32 top-10 size-[520px] rounded-full border border-white/5"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -right-10 top-32 size-[360px] rounded-full border border-white/5"></div>
+    <div class="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
+      <div class="reveal">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-mint-2">{t.privacy.kicker}</p>
+        <h2 class="mt-4 font-display text-4xl font-bold leading-[1.04] tracking-tight text-balance sm:text-6xl">{t.privacy.title}</h2>
+        <p class="mt-6 max-w-lg text-lg leading-relaxed text-mint/80">{t.privacy.sub}</p>
+        <a href={p("/privacy/")} class="mt-8 inline-flex items-center gap-2 border-b border-mint-2/40 pb-1 font-semibold text-mint-2 transition hover:border-white hover:text-white">
+          {t.privacy.link} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="reveal grid gap-4 sm:grid-cols-2" style="transition-delay:120ms">
+        <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-mint-2">{t.privacy.asks}</h3>
+          <ul class="mt-5 space-y-4">
+            {t.privacy.asksList.map((a) => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-mint-2 text-emerald-deep"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg></span>
+                <span><span class="block font-semibold">{a.name}</span><span class="block text-sm text-mint/70">{a.why}</span></span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-10 font-display text-7xl font-extrabold leading-none text-mint-2/90 num">{n(1)}</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-black/15 p-6">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-[#f6b8b0]">{t.privacy.never}</h3>
+          <ul class="mt-5 space-y-3">
+            {t.privacy.neverList.map((x, i) => (
+              <li class="never flex items-center gap-3" style={`--i:${i}`}>
+                <span class="grid size-7 shrink-0 place-items-center rounded-full border border-white/15 text-[#f6b8b0]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
+                <span class="relative text-white/85">{x}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <p class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-emerald">{t.steps.kicker}</p>
+      <h2 class="reveal mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">{t.steps.title}</h2>
+      <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+        {t.steps.items.map((s, i) => (
+          <li class="reveal relative border-t-2 border-ink pt-6" style={`transition-delay:${i * 110}ms`}>
+            <span class="font-display text-[5.5rem] font-extrabold leading-none tracking-tighter text-emerald/15 num">{n(`0${i + 1}`)}</span>
+            <h3 class="-mt-6 font-display text-2xl font-bold tracking-tight">{s.title}</h3>
+            <p class="mt-3 max-w-sm text-[16px] leading-relaxed text-muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="scroll-mt-16 bg-white py-24 sm:py-32">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="reveal">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald">{t.faq.kicker}</p>
+        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">{t.faq.title}</h2>
+        <a href={p("/docs/")} class="mt-6 inline-flex items-center gap-2 font-semibold text-emerald hover:underline">{t.footer.guide} →</a>
+      </div>
+      <Faq client:visible items={t.faq.items} />
+    </div>
+  </section>
+
+  <!-- JOIN THE TEST -->
+  <section id="join" class="scroll-mt-16 px-5 py-24 sm:px-8 sm:py-28">
+    <div class="reveal grain relative mx-auto max-w-6xl overflow-hidden rounded-[40px] bg-ink px-6 py-16 text-paper sm:px-14 sm:py-20">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 size-[420px] rounded-full bg-[radial-gradient(closest-side,#16a57766,transparent)]"></div>
+      <div class="relative grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-mint-2">{t.tester.kicker}</p>
+          <h2 class="mt-4 font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl">{t.tester.title}</h2>
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-paper/75">{t.tester.body}</p>
+          <a href={joinHref} class="mt-8 inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 text-base font-bold text-ink transition hover:-translate-y-0.5 hover:bg-[#ffb04d]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+            {t.tester.button}
+          </a>
+          <ol class="mt-10 flex flex-col gap-3 text-[15px] text-paper/80 sm:flex-row sm:gap-6">
+            {t.tester.steps.map((s, i) => (
+              <li class="flex items-center gap-2.5"><span class="grid size-7 place-items-center rounded-full bg-white/10 text-sm font-bold num">{n(i + 1)}</span>{s}</li>
+            ))}
+          </ol>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="testers grid grid-cols-4 gap-3" aria-hidden="true">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span class="tester-dot grid size-14 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-paper/40" style={`--i:${i}`}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+              </span>
+            ))}
+          </div>
+          <p class="mt-6 text-center"><span class="font-display text-5xl font-extrabold num">{n(12)}</span> <span class="text-paper/70">{t.tester.count}</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-in { opacity: 0; transform: translateY(22px); animation: heroIn 1s var(--ease-out-expo) forwards; animation-delay: var(--d); }
+  @keyframes heroIn { to { opacity: 1; transform: none; } }
+  .scribble path { stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 1.1s .75s var(--ease-out-expo) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .reveal.in .never { animation: strike .6s calc(var(--i) * 90ms + 200ms) both; }
+  .never span:last-child::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: #f6b8b0; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-out-expo); transition-delay: calc(var(--i) * 90ms + 400ms); }
+  .reveal.in .never span:last-child::after { transform: scaleX(1); }
+  @keyframes strike { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  .reveal.in .tester-dot { animation: fill 3.6s calc(var(--i) * 260ms) ease-in-out infinite; }
+  @keyframes fill {
+    0%, 15% { background: rgba(255,255,255,.04); color: rgba(244,242,234,.4); border-color: rgba(255,255,255,.15); }
+    30%, 80% { background: #16a577; color: #fff; border-color: #16a577; }
+    100% { background: rgba(255,255,255,.04); color: rgba(244,242,234,.4); border-color: rgba(255,255,255,.15); }
+  }
+</style>

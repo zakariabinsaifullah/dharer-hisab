@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon: a khata (ledger book). The green arrow is money lent, the orange arrow money that comes back. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft shadow -->
+    <path
+        android:fillColor="#000000"
+        android:fillAlpha="0.16"
+        android:pathData="M39,31H75A6,6 0 0 1 81,37V79A6,6 0 0 1 75,85H39A6,6 0 0 1 33,79V37A6,6 0 0 1 39,31Z" />
+    <!-- Book -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,27H73A6,6 0 0 1 79,33V75A6,6 0 0 1 73,81H37A6,6 0 0 1 31,75V33A6,6 0 0 1 37,27Z" />
+    <!-- Spine -->
+    <path
+        android:fillColor="#CDEFE0"
+        android:pathData="M37,27H40V81H37A6,6 0 0 1 31,75V33A6,6 0 0 1 37,27Z" />
+    <path
+        android:fillColor="#9FDDC3"
+        android:pathData="M40,27h2v54h-2z" />
+    <!-- Money lent: arrow out, green -->
+    <path
+        android:fillColor="#0B7D5A"
+        android:pathData="M48,41.5H63V36L72,44.5L63,53V47.5H48A3,3 0 0 1 48,41.5Z" />
+    <!-- Money back: arrow in, orange -->
+    <path
+        android:fillColor="#F29A2E"
+        android:pathData="M70,60.5H55V55L46,63.5L55,72V66.5H70A3,3 0 0 0 70,60.5Z" />
+</vector>

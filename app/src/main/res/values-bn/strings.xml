@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ধারের হিসাব</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_people">ব্যক্তি</string>
+    <string name="nav_history">লেনদেন</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="action_add_record">হিসাব যোগ করুন</string>
+    <string name="action_back">পেছনে</string>
+
+    <!-- Empty states -->
+    <string name="home_empty_title">এখনো কোনো হিসাব নেই</string>
+    <string name="home_empty_body">ধার দেওয়া বা নেওয়া টাকার হিসাব রাখতে \"হিসাব যোগ করুন\" চাপুন।</string>
+    <string name="people_empty_title">এখনো কোনো ব্যক্তি নেই</string>
+    <string name="people_empty_body">যাদের ধার দিয়েছেন বা যাদের কাছ থেকে নিয়েছেন, তারা এখানে দেখাবে।</string>
+    <string name="history_empty_title">এখনো কোনো ইতিহাস নেই</string>
+    <string name="history_empty_body">সব হিসাব আর পরিশোধ এখানে দেখাবে।</string>
+
+    <!-- Settings -->
+    <string name="settings_section_language">ভাষা</string>
+    <string name="settings_section_theme">থিম</string>
+    <string name="settings_section_about">অ্যাপ সম্পর্কে</string>
+    <string name="settings_language_system">ফোনের ভাষা</string>
+    <string name="settings_theme_system">ফোনের সেটিং অনুযায়ী</string>
+    <string name="settings_theme_light">লাইট</string>
+    <string name="settings_theme_dark">ডার্ক</string>
+    <string name="settings_version">ভার্সন %1$s</string>
+    <string name="settings_about_disclaimer">ধারের হিসাব একটি ব্যক্তিগত হিসাবের খাতা। এই অ্যাপ টাকা ধার দেয় না, পাঠায় না বা আদায় করে না।</string>
+
+    <!-- Phase 3: core screens -->
+    <string name="action_add_person">ব্যক্তি যোগ করুন</string>
+    <string name="action_add_repayment">পরিশোধ যোগ করুন</string>
+    <string name="action_pay_full">পুরোটা পরিশোধ</string>
+    <string name="action_save">সংরক্ষণ করুন</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_ok">ঠিক আছে</string>
+    <string name="action_edit">সম্পাদনা</string>
+    <string name="action_delete">মুছে ফেলুন</string>
+    <string name="action_archive">আর্কাইভ করুন</string>
+    <string name="action_unarchive">আর্কাইভ থেকে ফেরান</string>
+    <string name="action_undo">ফিরিয়ে আনুন</string>
+    <string name="action_more">আরও অপশন</string>
+    <string name="action_pick_date">তারিখ বাছুন</string>
+    <string name="action_clear_date">তারিখ মুছুন</string>
+    <string name="action_clear_search">খোঁজা মুছুন</string>
+    <string name="direction_lent">আমি ধার দিয়েছি</string>
+    <string name="direction_borrowed">আমি ধার নিয়েছি</string>
+    <string name="status_active">সক্রিয়</string>
+    <string name="status_partially_paid">আংশিক পরিশোধিত</string>
+    <string name="status_overdue">সময় পেরিয়ে গেছে</string>
+    <string name="status_settled">সম্পূর্ণ পরিশোধিত</string>
+    <string name="balance_to_receive">আপনি পাবেন</string>
+    <string name="balance_to_pay">আপনি দেবেন</string>
+    <string name="balance_receive_short">পাবেন %1$s</string>
+    <string name="balance_pay_short">দেবেন %1$s</string>
+    <string name="balance_none">কোনো বাকি নেই</string>
+    <string name="home_section_recent">সাম্প্রতিক লেনদেন</string>
+    <string name="people_search_hint">নাম দিয়ে খুঁজুন</string>
+    <string name="people_filter_archived">আর্কাইভ করা</string>
+    <string name="people_no_matches_title">কাউকে পাওয়া যায়নি</string>
+    <string name="people_no_matches_body">অন্য নাম দিয়ে খুঁজুন।</string>
+    <string name="people_no_archived_title">আর্কাইভে কেউ নেই</string>
+    <string name="people_no_archived_body">আর্কাইভ করা ব্যক্তিরা এখানে দেখাবে। তাদের হিসাব রাখা থাকে।</string>
+    <string name="person_add_title">ব্যক্তি যোগ করুন</string>
+    <string name="person_edit_title">ব্যক্তির তথ্য সম্পাদনা</string>
+    <string name="person_field_name">নাম</string>
+    <string name="person_field_phone">ফোন নম্বর</string>
+    <string name="person_field_email">ইমেইল</string>
+    <string name="person_archived_label">আর্কাইভ করা</string>
+    <string name="person_archived_message">ব্যক্তিকে আর্কাইভ করা হয়েছে</string>
+    <string name="person_unarchived_message">ব্যক্তিকে আর্কাইভ থেকে ফেরানো হয়েছে</string>
+    <string name="person_delete_title">ব্যক্তিকে মুছে ফেলবেন?</string>
+    <string name="person_delete_body">%1$s মুছে যাবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="person_deleted_message">ব্যক্তিকে মুছে ফেলা হয়েছে</string>
+    <string name="person_records_title">হিসাবসমূহ</string>
+    <string name="person_no_records">এই ব্যক্তির সাথে এখনো কোনো হিসাব নেই।</string>
+    <string name="filter_all">সব</string>
+    <string name="filter_lent">ধার দিয়েছি</string>
+    <string name="filter_borrowed">ধার নিয়েছি</string>
+    <string name="debt_add_title">হিসাব যোগ করুন</string>
+    <string name="debt_edit_title">হিসাব সম্পাদনা</string>
+    <string name="debt_form_more_details">আরও তথ্য (পরিশোধের তারিখ, বিভাগ, নোট)</string>
+    <string name="debt_form_new_person_hint">নতুন ব্যক্তি যোগ হবে</string>
+    <string name="debt_form_locked_hint">পরিশোধ যোগ করার পর ধরন ও মুদ্রা বদলানো যায় না।</string>
+    <string name="due_in_one_week">১ সপ্তাহ পরে</string>
+    <string name="due_in_one_month">১ মাস পরে</string>
+    <string name="field_person">ব্যক্তি</string>
+    <string name="field_amount">পরিমাণ</string>
+    <string name="field_currency">মুদ্রা</string>
+    <string name="field_transaction_date">লেনদেনের তারিখ</string>
+    <string name="field_due_date">পরিশোধের তারিখ</string>
+    <string name="field_category">বিভাগ</string>
+    <string name="field_description">বিবরণ</string>
+    <string name="field_description_hint">কী কাজে? (ঐচ্ছিক)</string>
+    <string name="field_notes">নোট</string>
+    <string name="field_note">নোট</string>
+    <string name="field_optional">ঐচ্ছিক</string>
+    <string name="field_original_amount">মূল পরিমাণ</string>
+    <string name="field_repaid">পরিশোধ হয়েছে</string>
+    <string name="field_remaining">বাকি</string>
+    <string name="field_repayment_date">পরিশোধ করার দিন</string>
+    <string name="field_method">পরিশোধের মাধ্যম</string>
+    <string name="category_none">কোনোটি নয়</string>
+    <string name="category_family">পরিবার</string>
+    <string name="category_personal">ব্যক্তিগত</string>
+    <string name="category_business">ব্যবসা</string>
+    <string name="category_medical">চিকিৎসা</string>
+    <string name="category_education">পড়াশোনা</string>
+    <string name="category_emergency">জরুরি প্রয়োজন</string>
+    <string name="category_other">অন্যান্য</string>
+    <string name="method_cash">ক্যাশ</string>
+    <string name="method_bkash">বিকাশ</string>
+    <string name="method_nagad">নগদ</string>
+    <string name="method_rocket">রকেট</string>
+    <string name="method_bank">ব্যাংক</string>
+    <string name="method_other">অন্যান্য</string>
+    <string name="debt_due_on">পরিশোধের তারিখ %1$s</string>
+    <string name="debt_section_details">বিস্তারিত</string>
+    <string name="debt_section_repayments">পরিশোধের ইতিহাস</string>
+    <string name="debt_no_repayments">এখনো কোনো পরিশোধ হয়নি</string>
+    <string name="debt_open_person">ব্যক্তির পাতা দেখুন</string>
+    <string name="debt_delete_title">এই হিসাবটি মুছে ফেলবেন?</string>
+    <string name="debt_delete_body">হিসাবটি ও এর সব পরিশোধ মুছে যাবে। মুছে ফেলার পরপরই চাইলে ফিরিয়ে আনতে পারবেন।</string>
+    <string name="debt_deleted_message">হিসাব মুছে ফেলা হয়েছে</string>
+    <string name="debt_archived_message">হিসাবটি আর্কাইভ করা হয়েছে</string>
+    <string name="debt_unarchived_message">হিসাবটি আর্কাইভ থেকে ফেরানো হয়েছে</string>
+    <string name="repayment_add_title">পরিশোধ যোগ করুন</string>
+    <string name="repayment_edit_title">পরিশোধ সম্পাদনা</string>
+    <string name="repayment_available">বাকি: %1$s</string>
+    <string name="repayment_remaining_after">এরপর বাকি থাকবে: %1$s</string>
+    <string name="repayment_fill_full">পুরো বাকি পরিমাণ</string>
+    <string name="repayment_delete_title">পরিশোধ মুছুন</string>
+    <string name="repayment_delete_body">%2$s তারিখের %1$s পরিশোধটি মুছে ফেলবেন?</string>
+    <string name="repayment_deleted_message">পরিশোধ মুছে ফেলা হয়েছে</string>
+    <string name="repayment_restore_failed">ফিরিয়ে আনা যায়নি: এতে বাকির চেয়ে বেশি পরিশোধ হয়ে যাবে।</string>
+    <string name="error_required">এটি পূরণ করতে হবে</string>
+    <string name="error_too_long">লেখাটি অনেক লম্বা</string>
+    <string name="error_person_required">একজন ব্যক্তি বাছুন বা নাম লিখুন</string>
+    <string name="error_phone_invalid">সঠিক ফোন নম্বর লিখুন</string>
+    <string name="error_email_invalid">সঠিক ইমেইল ঠিকানা লিখুন</string>
+    <string name="error_amount_invalid">সঠিক পরিমাণ লিখুন, যেমন ১৫০০ বা ১৫০০.৫০</string>
+    <string name="error_amount_not_positive">পরিমাণ শূন্যের বেশি হতে হবে</string>
+    <string name="error_amount_too_large">পরিমাণ অনেক বেশি</string>
+    <string name="error_amount_decimals">এই মুদ্রায় এত দশমিক ঘর হয় না</string>
+    <string name="error_currency_unsupported">তালিকা থেকে একটি মুদ্রা বাছুন</string>
+    <string name="error_date_future">ভবিষ্যতের তারিখ দেওয়া যাবে না</string>
+    <string name="error_due_before_date">পরিশোধের তারিখ লেনদেনের তারিখের আগে হতে পারে না</string>
+    <string name="error_repayment_before_date">পরিশোধ লেনদেনের তারিখের আগে হতে পারে না</string>
+    <string name="error_date_after_repayment">তারিখ প্রথম পরিশোধের পরে হতে পারে না</string>
+    <string name="error_exceeds_remaining">বাকি পরিমাণের চেয়ে বেশি</string>
+    <string name="error_below_repaid">ইতিমধ্যে পরিশোধিত পরিমাণের চেয়ে কম হতে পারে না</string>
+    <string name="error_locked_by_repayments">পরিশোধ যোগ করার পর বদলানো যায় না</string>
+    <string name="error_person_not_found">এই ব্যক্তি আর নেই</string>
+    <string name="error_debt_not_found">এই হিসাবটি আর নেই</string>
+    <string name="error_repayment_not_found">এই পরিশোধটি আর নেই</string>
+    <string name="error_person_has_records">এই ব্যক্তির হিসাব আছে, তাই মুছে ফেলা যাবে না। আর্কাইভ করে রাখুন।</string>
+    <string name="error_debt_not_settled">শুধু সম্পূর্ণ পরিশোধিত হিসাব আর্কাইভ করা যায়</string>
+    <plurals name="active_records">
+        <item quantity="one">%1$sটি সক্রিয় হিসাব</item>
+        <item quantity="other">%1$sটি সক্রিয় হিসাব</item>
+    </plurals>
+
+    <!-- Redesign: Home from the design canvas -->
+    <string name="home_net_positive">সব মিটলে আপনি পাবেন</string>
+    <string name="home_net_negative">সব মিটলে আপনি দেবেন</string>
+    <string name="home_net_even">দেনা-পাওনা সমান: কিছু পাবেনও না, দেবেনও না</string>
+    <string name="home_more_currencies">অন্য মুদ্রার হিসাব নিচে আলাদা দেখানো হয়েছে।</string>
+    <string name="balance_receive_caption">ধার দিয়েছেন %2$s · ফেরত এসেছে %1$s</string>
+    <string name="balance_pay_caption">ধার নিয়েছেন %2$s · শোধ করেছেন %1$s</string>
+    <string name="home_section_due">সামনে যা বাকি</string>
+    <string name="action_see_all">সব দেখুন</string>
+    <string name="due_owes">%1$s দেবেন %2$s</string>
+    <string name="due_you_owe">%1$s-কে দেবেন %2$s</string>
+    <string name="due_today">%1$s, আজই শেষ দিন</string>
+    <string name="action_remind">মনে করান</string>
+    <string name="remind_chooser">মনে করিয়ে দিন</string>
+    <string name="remind_message_due">%1$s, %3$s তারিখের মধ্যে %2$s ফেরত দেওয়ার কথা। সুবিধামতো সময়ে দিলে খুশি হব। ধন্যবাদ।</string>
+    <string name="remind_message">%1$s, আপনার কাছে %2$s পাওনা আছে। সুবিধামতো সময়ে দিলে খুশি হব। ধন্যবাদ।</string>
+    <string name="activity_lent">%1$s-কে ধার দিয়েছেন</string>
+    <string name="activity_borrowed">%1$s-এর কাছ থেকে ধার নিয়েছেন</string>
+    <string name="activity_received">%1$s ফেরত দিয়েছেন</string>
+    <string name="activity_paid">%1$s-কে শোধ করেছেন</string>
+    <string name="activity_sub_owes">%1$s, পাবেন %2$s</string>
+    <string name="activity_sub_still_owes">%1$s, আরও পাবেন %2$s</string>
+    <string name="activity_sub_you_owe">%1$s, দেবেন %2$s</string>
+    <string name="activity_sub_you_still_owe">%1$s, আরও দেবেন %2$s</string>
+    <string name="activity_sub_settled">%1$s, মিটে গেছে</string>
+    <string name="home_section_monthly">মাসের হিসাব</string>
+    <string name="chart_in_thousands">হাজারে</string>
+    <string name="legend_lent">ধার দিয়েছেন</string>
+    <string name="legend_borrowed">ধার নিয়েছেন</string>
+    <string name="chart_cd_title">মাস অনুযায়ী ধার দেওয়া ও নেওয়া</string>
+    <string name="chart_cd_month">%1$s: ধার দিয়েছেন %2$s, ধার নিয়েছেন %3$s</string>
+    <string name="cd_money_out">টাকা গেছে</string>
+    <string name="cd_money_in">টাকা এসেছে</string>
+    <plurals name="due_days_late">
+        <item quantity="one">%1$s, %2$s দিন দেরি</item>
+        <item quantity="other">%1$s, %2$s দিন দেরি</item>
+    </plurals>
+    <plurals name="due_days_left">
+        <item quantity="one">%1$s, %2$s দিন বাকি</item>
+        <item quantity="other">%1$s, %2$s দিন বাকি</item>
+    </plurals>
+    <string name="home_repaid_percent">মোট %1$s%% পরিশোধ হয়েছে</string>
+    <string name="home_section_balance">দেনা-পাওনা</string>
+    <string name="home_balance_link">সবার হিসাব</string>
+    <string name="action_see_more">আরও দেখুন</string>
+
+    <!-- Phase 4: history and reminders -->
+    <string name="history_search_hint">নাম, বিবরণ বা নোট দিয়ে খুঁজুন</string>
+    <string name="history_filter_repayments">পরিশোধ</string>
+    <string name="history_sort_newest">নতুনগুলো আগে দেখান</string>
+    <string name="history_sort_oldest">পুরোনোগুলো আগে দেখান</string>
+    <string name="history_no_matches_title">কিছু পাওয়া যায়নি</string>
+    <string name="history_no_matches_body">অন্য শব্দ দিয়ে খুঁজুন বা কিছু ফিল্টার সরিয়ে দিন।</string>
+    <string name="history_clear_filters">খোঁজা ও ফিল্টার মুছুন</string>
+    <string name="reminders_title">রিমাইন্ডার</string>
+    <string name="reminders_remind_me">আমাকে মনে করিয়ে দিন</string>
+    <string name="reminders_default_summary">১ দিন আগে, পরিশোধের দিনে, দেরি হলে প্রতি ৩ দিনে</string>
+    <string name="reminders_notifications_off">নোটিফিকেশন বন্ধ, তাই রিমাইন্ডার দেখানো যাবে না।</string>
+    <string name="action_turn_on">চালু করুন</string>
+    <string name="reminders_before_due">পরিশোধের তারিখের আগে</string>
+    <string name="reminders_on_due_date">পরিশোধের দিনে</string>
+    <string name="reminders_overdue_every">দেরি হলে মনে করান প্রতি</string>
+    <string name="reminders_no_due_date">পরিশোধের তারিখের রিমাইন্ডার পেতে এই হিসাবে একটি পরিশোধের তারিখ দিন।</string>
+    <string name="reminders_follow_up">আলাদা করে মনে করানোর দিন</string>
+    <string name="reminders_off">বন্ধ</string>
+    <string name="settings_reminders_switch">পরিশোধের রিমাইন্ডার</string>
+    <string name="settings_reminders_switch_hint">শুধু এই ফোনে নোটিফিকেশন। অন্য কাউকে কিছু পাঠানো হয় না।</string>
+    <string name="settings_reminder_time">রিমাইন্ডারের সময়</string>
+    <string name="settings_notification_settings">নোটিফিকেশন সেটিংস</string>
+    <string name="home_notifications_off">নোটিফিকেশন বন্ধ, তাই আপনার রিমাইন্ডার দেখানো যাবে না।</string>
+    <string name="channel_due_name">আসন্ন ও আজকের পরিশোধ</string>
+    <string name="channel_due_description">পরিশোধের তারিখের আগে ও সেদিনের রিমাইন্ডার</string>
+    <string name="channel_overdue_name">সময় পেরিয়ে গেছে</string>
+    <string name="channel_overdue_description">পরিশোধের তারিখ পেরিয়ে যাওয়ার পর রিমাইন্ডার</string>
+    <string name="notif_title_owes_you">%1$s-এর কাছে পাবেন %2$s</string>
+    <string name="notif_title_you_owe">%1$s-কে দেবেন %2$s</string>
+    <string name="notif_due_today">আজই পরিশোধের দিন</string>
+    <string name="notif_follow_up">মনে করিয়ে দেওয়া হলো</string>
+    <string name="notif_public_text">একটি পরিশোধের রিমাইন্ডার আছে</string>
+    <string name="notif_action_snooze">কাল আবার মনে করান</string>
+    <plurals name="day_count">
+        <item quantity="one">%1$s দিন</item>
+        <item quantity="other">%1$s দিন</item>
+    </plurals>
+    <plurals name="notif_overdue">
+        <item quantity="one">%1$s দিন দেরি (তারিখ ছিল %2$s)</item>
+        <item quantity="other">%1$s দিন দেরি (তারিখ ছিল %2$s)</item>
+    </plurals>
+    <plurals name="notif_due_soon">
+        <item quantity="one">%1$s দিন পর পরিশোধের দিন (%2$s)</item>
+        <item quantity="other">%1$s দিন পর পরিশোধের দিন (%2$s)</item>
+    </plurals>
+
+    <!-- Phase 5: settings, backup, welcome, privacy -->
+    <string name="settings_section_money">মুদ্রা ও সংখ্যা</string>
+    <string name="settings_default_currency">মূল মুদ্রা</string>
+    <string name="settings_digits">অঙ্ক</string>
+    <string name="settings_grouping">সংখ্যার কমা</string>
+    <string name="grouping_lakh">%1$s (লাখ অনুযায়ী)</string>
+    <string name="grouping_international">%1$s (আন্তর্জাতিক)</string>
+    <string name="digits_auto">ভাষা অনুযায়ী</string>
+    <string name="digits_bangla">বাংলা (১২৩)</string>
+    <string name="digits_english">ইংরেজি (123)</string>
+    <string name="settings_section_data">আপনার তথ্য</string>
+    <string name="settings_backup">ব্যাকআপ নিন</string>
+    <string name="settings_backup_hint">সব হিসাবের একটি কপি আপনার পছন্দের জায়গায় রাখুন</string>
+    <string name="settings_restore">ব্যাকআপ থেকে ফিরিয়ে আনুন</string>
+    <string name="settings_restore_hint">এই ফোনের হিসাবের জায়গায় ব্যাকআপের হিসাব বসান</string>
+    <string name="settings_export">স্প্রেডশিটে রপ্তানি (CSV)</string>
+    <string name="settings_export_hint">Excel বা Google Sheets-এ খোলা যায়</string>
+    <string name="settings_data_warning">আপনার হিসাব শুধু এই ফোনে রাখা থাকে। ব্যাকআপ ছাড়া অ্যাপ মুছে ফেললে বা ফোন হারালে হিসাব আর ফেরত পাওয়া যাবে না।</string>
+    <string name="backup_saved">ব্যাকআপ রাখা হয়েছে</string>
+    <string name="backup_save_failed">ব্যাকআপ রাখা যায়নি। অন্য জায়গা বেছে নিন।</string>
+    <string name="export_saved">রপ্তানি সম্পন্ন হয়েছে</string>
+    <string name="export_failed">রপ্তানি করা যায়নি।</string>
+    <string name="restore_done">ব্যাকআপ থেকে হিসাব ফিরিয়ে আনা হয়েছে</string>
+    <string name="restore_failed">ফিরিয়ে আনা যায়নি। আপনার হিসাব বদলায়নি।</string>
+    <string name="restore_not_a_backup">এটি ধারের হিসাবের ব্যাকআপ ফাইল নয়।</string>
+    <string name="restore_newer_version">এই ব্যাকআপটি অ্যাপের নতুন সংস্করণে তৈরি। আগে অ্যাপটি আপডেট করুন।</string>
+    <string name="restore_damaged">ব্যাকআপ ফাইলটি নষ্ট বা পরিবর্তিত, তাই ব্যবহার করা যাবে না।</string>
+    <string name="restore_invalid">এই ব্যাকআপে এমন তথ্য আছে যা অ্যাপ নিতে পারে না।</string>
+    <string name="restore_too_large">ফাইলটি ব্যাকআপ হওয়ার জন্য অনেক বড়।</string>
+    <string name="restore_confirm_title">সব হিসাব বদলে দেবেন?</string>
+    <string name="restore_confirm_body">এই ব্যাকআপে আছে %1$s। এই ফোনের সব হিসাবের জায়গায় এগুলো বসবে। তার আগে আপনার বর্তমান হিসাবের একটি নিরাপত্তা কপি এই ফোনেই রাখা হবে।</string>
+    <string name="restore_confirm_action">বদলে ফিরিয়ে আনুন</string>
+    <string name="privacy_title">গোপনীয়তা নীতি</string>
+    <string name="privacy_updated">সর্বশেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬</string>
+    <string name="licences_title">ওপেন-সোর্স লাইসেন্স</string>
+    <string name="licences_intro">ধারের হিসাব এই বিনামূল্যের ওপেন-সোর্স উপাদানগুলো দিয়ে তৈরি। এদের নির্মাতাদের ধন্যবাদ।</string>
+    <string name="action_next">পরবর্তী</string>
+    <string name="onboarding_get_started">শুরু করুন</string>
+    <string name="onboarding_step">ধাপ %1$s / %2$s</string>
+    <string name="onboarding_tagline">ধার দেওয়া-নেওয়ার সহজ, ব্যক্তিগত হিসাবের খাতা।</string>
+    <string name="onboarding_choose_language">ভাষা বেছে নিন</string>
+    <string name="onboarding_currency_title">আপনার মূল মুদ্রা</string>
+    <string name="onboarding_currency_body">নতুন হিসাবে এই মুদ্রা থাকবে। যেকোনো হিসাবে অন্য মুদ্রাও বেছে নিতে পারবেন, পরে সেটিংসে এটি বদলাতেও পারবেন।</string>
+    <string name="onboarding_privacy_title">আপনার হিসাব আপনার কাছেই থাকে</string>
+    <string name="onboarding_point_local">সব হিসাব শুধু এই ফোনে রাখা হয়।</string>
+    <string name="onboarding_point_no_account">কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, ইন্টারনেট লাগে না। কিছুই কোথাও পাঠানো হয় না, আর অ্যাপ নিজে আপনার হিসাবের কারও সাথে যোগাযোগ করে না।</string>
+    <string name="onboarding_point_backup">ব্যাকআপ না নিলে অ্যাপ মুছে ফেললে বা ফোন হারালে হিসাব হারিয়ে যাবে। নিয়মিত সেটিংস › ব্যাকআপ নিন।</string>
+    <string name="privacy_contact_heading">যোগাযোগ</string>
+    <string name="privacy_contact">প্রশ্ন বা অনুরোধ: %1$s</string>
+    <plurals name="count_people">
+        <item quantity="one">%1$s জন ব্যক্তি</item>
+        <item quantity="other">%1$s জন ব্যক্তি</item>
+    </plurals>
+    <plurals name="count_records">
+        <item quantity="one">%1$sটি হিসাব</item>
+        <item quantity="other">%1$sটি হিসাব</item>
+    </plurals>
+    <plurals name="count_repayments">
+        <item quantity="one">%1$sটি পরিশোধ</item>
+        <item quantity="other">%1$sটি পরিশোধ</item>
+    </plurals>
+    <string-array name="privacy_policy">
+        <item>## সংক্ষেপে</item>
+        <item>ধারের হিসাব হলো ধার দেওয়া ও নেওয়া টাকার ব্যক্তিগত হিসাবের খাতা। আপনার হিসাব আপনার ফোনেই থাকে। অ্যাপে কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা ব্যবহারের তথ্য সংগ্রহ নেই, আর অ্যাপ ইন্টারনেট ব্যবহার করে না।</item>
+        <item>## অ্যাপ কী রাখে</item>
+        <item>আপনি যাদের যোগ করেন তাদের নাম (আর আপনি দিলে ফোন নম্বর, ইমেইল ও নোট), আপনার হিসাব ও পরিশোধ, রিমাইন্ডারের সেটিং, এবং ভাষা ও থিমের মতো পছন্দ। এসবই শুধু এই ফোনে, অ্যাপের নিজস্ব সুরক্ষিত জায়গায় রাখা হয়।</item>
+        <item>## অ্যাপ যা করে না</item>
+        <item>অ্যাপ আপনার কোনো তথ্য সংগ্রহ করে না, কোথাও পাঠায় না, বিক্রি বা শেয়ার করে না। অ্যাপ ইন্টারনেটে যুক্ত হতে পারে না। আপনার কনট্যাক্ট, ছবি বা ফাইল পড়ে না। আপনার হিসাবের কারও সাথে অ্যাপ কখনো যোগাযোগ করে না: রিমাইন্ডার শুধু আপনাকে দেখানো নোটিফিকেশন, আর \"মনে করান\" বোতাম শুধু ফোনের শেয়ার মেনু খোলে, যাতে আপনি নিজে বার্তা পাঠাতে পারেন।</item>
+        <item>## ব্যাকআপ ও রপ্তানি</item>
+        <item>ব্যাকআপ বা রপ্তানি করলে অ্যাপ আপনার বেছে নেওয়া জায়গায় (যেমন ফোন বা ক্লাউড ড্রাইভ) একটি ফাইল রাখে। ফাইলটি কোথায় থাকবে আর কে দেখতে পারবে, তা আপনার সিদ্ধান্ত। আপনার Google অ্যাকাউন্টে Android ব্যাকআপ চালু থাকলে Android এই অ্যাপের তথ্যও সেই ব্যাকআপে রাখতে পারে, যা Google-এর গোপনীয়তা নীতি মেনে চলে; ফোনের সেটিংস থেকে এটি বন্ধ করা যায়।</item>
+        <item>## তথ্য মুছে ফেলা</item>
+        <item>অ্যাপ আনইনস্টল করলে বা এর স্টোরেজ মুছে দিলে ফোন থেকে সব হিসাব মুছে যায়। ব্যাকআপ না থাকলে তা আর ফেরত পাওয়া যায় না। অন্য জায়গায় রাখা ব্যাকআপ ফাইল নিজে থেকে মুছে যায় না; না চাইলে আপনি নিজে মুছে দিন।</item>
+        <item>## নোটিফিকেশন</item>
+        <item>রিমাইন্ডার চালু করলে অ্যাপ নোটিফিকেশন দেখানোর অনুমতি চায়। সেটিংস থেকে যেকোনো সময় রিমাইন্ডার বন্ধ করতে পারবেন।</item>
+        <item>## শিশু</item>
+        <item>অ্যাপটি প্রাপ্তবয়স্কদের জন্য, শিশুদের জন্য তৈরি নয়।</item>
+        <item>## নীতির পরিবর্তন</item>
+        <item>এই নীতি বদলালে নতুন তারিখসহ নতুন সংস্করণ অ্যাপে ও এর ওয়েব পাতায় প্রকাশ করা হবে।</item>
+    </string-array>
+
+    <!-- Phase 6: reminder help for battery savers -->
+    <string name="battery_help_title">রিমাইন্ডার আসছে না?</string>
+    <string name="battery_help_intro">কিছু ফোন ব্যাটারি বাঁচাতে ব্যাকগ্রাউন্ডে অ্যাপ থামিয়ে দেয়, তাতে রিমাইন্ডার দেরিতে আসে বা আসেই না। নিচের ধাপগুলো মানলে ধারের হিসাব প্রতিদিনের চেক চালাতে পারবে। ফোনের মডেলভেদে মেনুর নাম একটু আলাদা হতে পারে।</string>
+    <string name="battery_help_your_phone">আপনার ফোন</string>
+    <string name="battery_help_other_phones">অন্যান্য ফোন</string>
+    <string name="battery_help_open_settings">ব্যাটারি সেটিংস খুলুন</string>
+    <string name="battery_help_open_app_info">অ্যাপের তথ্য খুলুন</string>
+    <string name="battery_steps_xiaomi">সেটিংস › Apps › Manage apps › ধারের হিসাব: Autostart চালু করুন, আর Battery saver-এ \"No restrictions\" বেছে নিন।</string>
+    <string name="battery_steps_oppo">সেটিংস › Battery › More settings › Optimise battery use (বা App battery management) › ধারের হিসাব: \"Don\'t optimise\" বেছে নিন বা ব্যাকগ্রাউন্ডে চলার অনুমতি দিন। আপনার ফোনে Auto launch থাকলে সেটিও চালু করুন।</string>
+    <string name="battery_steps_vivo">সেটিংস › Battery › Background power consumption management › ধারের হিসাব: ব্যাকগ্রাউন্ডে চলার অনুমতি দিন। আপনার ফোনের i Manager-এ Autostart থাকলে সেটিও চালু করুন।</string>
+    <string name="battery_steps_samsung">সেটিংস › Apps › ধারের হিসাব › Battery: \"Unrestricted\" বেছে নিন। Settings › Battery › Background usage limits-এ গিয়ে দেখুন অ্যাপটি Sleeping apps বা Deep sleeping apps তালিকায় নেই।</string>
+    <string name="battery_steps_other">সেটিংস › Apps › ধারের হিসাব › Battery: ব্যাকগ্রাউন্ডে চলার অনুমতি দিন, অথবা \"Unrestricted\" বা \"Don\'t optimise\" বেছে নিন।</string>
+</resources>

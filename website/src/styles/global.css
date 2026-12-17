@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/caveat";
+@import "@fontsource/galada/bengali-400.css";
+@import "@fontsource/hind-siliguri/bengali-400.css";
+@import "@fontsource/hind-siliguri/bengali-500.css";
+@import "@fontsource/hind-siliguri/bengali-600.css";
+@import "@fontsource/hind-siliguri/bengali-700.css";
+
+@theme {
+  --font-sans: "Inter Variable", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Galada", cursive;
+
+  --color-paper: #f4f2ea;
+  --color-paper-2: #ebe8dc;
+  --color-ink: #10231b;
+  --color-ink-2: #2a3d34;
+  --color-muted: #5a6a62;
+  --color-line: #ddd9cc;
+  --color-emerald: #0b7d5a;
+  --color-emerald-2: #0a684c;
+  --color-emerald-deep: #063d2e;
+  --color-emerald-bright: #16a577;
+  --color-mint: #dcf2e7;
+  --color-mint-2: #b9e5d0;
+  --color-amber: #c4620c;
+  --color-amber-soft: #fdebd5;
+  --color-sun: #f29a2e;
+  --color-ruby: #c3362b;
+  --color-ruled: #c9d9e6;
+  --color-margin: #e7a3a3;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-marquee: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+:root { color-scheme: light; }
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+html:lang(bn) { --font-sans: "Hind Siliguri", "Inter Variable", ui-sans-serif, sans-serif; }
+html:lang(bn) body { line-height: 1.7; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-mint-2); color: var(--color-emerald-deep); }
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@utility num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* Notebook paper: ruled lines and a red margin. */
+@utility ruled {
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 54px, var(--color-margin) 54px, var(--color-margin) 56px, transparent 56px),
+    repeating-linear-gradient(180deg, transparent 0 39px, var(--color-ruled) 39px 40px);
+}
+
+/* Faint grain so flat colour does not look like a template. */
+@utility grain {
+  position: relative;
+  &::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease-out-expo), transform .8s var(--ease-out-expo); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+:focus-visible { outline: 3px solid var(--color-emerald-bright); outline-offset: 3px; border-radius: 6px; }
+
+@keyframes acc-down { from { height: 0; opacity: 0; } to { height: var(--radix-accordion-content-height); opacity: 1; } }
+@keyframes acc-up { from { height: var(--radix-accordion-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
+
+/* Letter-spacing breaks Bangla conjuncts and vowel signs. */
+html:lang(bn) [class*="tracking-["], html:lang(bn) .uppercase { letter-spacing: 0 !important; }
