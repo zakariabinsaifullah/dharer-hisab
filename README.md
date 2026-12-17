@@ -66,3 +66,11 @@ app/src/main/java/com/devzakaria/dharerhisab/
 └── ui/          theme, navigation, shared components, formatting, one package per screen
                  (home, people, debt, repayment, history, settings)
 ```
+
+## License
+
+The source code is released under the [MIT License](LICENSE). Third-party parts keep their own licences:
+the bundled fonts (Hind Siliguri in the app; Bricolage Grotesque, Inter, Hind Siliguri, Caveat and Galada on the
+website) are under the SIL Open Font License 1.1, and the AndroidX, Kotlin, Hilt and other libraries are under
+Apache 2.0 (listed in the app under Settings › Open-source licences). The app name, icon and store artwork are not
+covered by the MIT License.
