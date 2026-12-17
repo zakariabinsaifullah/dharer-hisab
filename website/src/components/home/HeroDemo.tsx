@@ -1,20 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowDownLeft, ArrowUpRight, BellRing, HandCoins, RotateCcw } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, BellRing, HandCoins } from "lucide-react";
 import type { Dict } from "../../i18n";
 import { bnDigits, fill, taka, type Lang } from "../../lib/site";
 import { Taka } from "./anim";
 
 type Activity = { id: number; kind: "lent" | "borrowed" | "repaid"; who: string; amount: number };
+type Action = "lend" | "borrow" | "repay";
 const START = { lent: 45000, back: 33000, borrowed: 10000, paid: 2000 };
+// The demo plays this on a loop, then quietly returns to START and starts again.
+const SCRIPT: Action[] = ["lend", "repay", "repay", "borrow", "repay", "lend", "repay", "repay"];
+const STEP_MS = 2200;
+const PAUSE_AFTER_TAP_MS = 7000;
 
 export default function HeroDemo({ t, lang }: { t: Dict["hero"]["demo"]; lang: Lang }) {
   const [s, setS] = useState(START);
   const [feed, setFeed] = useState<Activity[]>([]);
   const [notif, setNotif] = useState(false);
   const idRef = useRef(0);
+  const sRef = useRef(START);
+  const [pressed, setPressed] = useState<Action | null>(null);
+  const pausedUntil = useRef(0);
   const n = (x: number | string) => (lang === "bn" ? bnDigits(x) : String(x));
 
+  sRef.current = s;
   const receive = s.lent - s.back;
   const pay = s.borrowed - s.paid;
   const net = receive - pay;
@@ -31,17 +40,42 @@ export default function HeroDemo({ t, lang }: { t: Dict["hero"]["demo"]; lang: L
   const push = (kind: Activity["kind"], amount: number) => {
     const who = t.people[idRef.current % t.people.length];
     idRef.current += 1;
-    setFeed((f) => [{ id: idRef.current, kind, who, amount }, ...f].slice(0, 2));
+    setFeed((f) => [{ id: idRef.current, kind, who, amount }, ...f].slice(0, 1));
   };
-  const lend = () => { setS((v) => ({ ...v, lent: v.lent + 5000 })); push("lent", 5000); };
-  const borrow = () => { setS((v) => ({ ...v, borrowed: v.borrowed + 3000 })); push("borrowed", 3000); };
-  const repay = () => {
-    const amount = Math.min(2000, receive);
-    if (amount <= 0) return;
-    setS((v) => ({ ...v, back: v.back + amount }));
-    push("repaid", amount);
+  const run = (a: Action) => {
+    const cur = sRef.current;
+    if (a === "lend") { setS((v) => ({ ...v, lent: v.lent + 5000 })); push("lent", 5000); }
+    if (a === "borrow") { setS((v) => ({ ...v, borrowed: v.borrowed + 3000 })); push("borrowed", 3000); }
+    if (a === "repay") {
+      const amount = Math.min(2000, cur.lent - cur.back);
+      if (amount <= 0) return;
+      setS((v) => ({ ...v, back: v.back + amount }));
+      push("repaid", amount);
+    }
   };
-  const reset = () => { setS(START); setFeed([]); idRef.current = 0; };
+  // A tap by the visitor pauses the loop so their own numbers stay on screen for a while.
+  const tap = (a: Action) => { pausedUntil.current = Date.now() + PAUSE_AFTER_TAP_MS; run(a); };
+
+  // Endless demo loop: "press" the next button, and after the last step go back to the starting numbers.
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let step = 0;
+    let release: ReturnType<typeof setTimeout> | undefined;
+    const id = setInterval(() => {
+      if (document.hidden || Date.now() < pausedUntil.current) return;
+      if (step === SCRIPT.length) {
+        step = 0;
+        setS(START);
+        setFeed([]);
+        return;
+      }
+      const a = SCRIPT[step++];
+      setPressed(a);
+      release = setTimeout(() => setPressed(null), 380);
+      run(a);
+    }, STEP_MS);
+    return () => { clearInterval(id); clearTimeout(release); };
+  }, []);
 
   // Gentle 3D tilt that follows the pointer.
   const mx = useMotionValue(0);
@@ -194,12 +228,9 @@ export default function HeroDemo({ t, lang }: { t: Dict["hero"]["demo"]; lang: L
         <div className="relative z-10 mt-6">
           <p className="mb-3 text-center text-sm text-muted">{t.hint}</p>
           <div className="flex flex-wrap justify-center gap-2">
-            <DemoButton onClick={lend} tone="emerald" icon={<ArrowUpRight size={16} />} label={t.lend} sub={`+${taka(5000, lang)}`} />
-            <DemoButton onClick={borrow} tone="amber" icon={<ArrowDownLeft size={16} />} label={t.borrow} sub={`+${taka(3000, lang)}`} />
-            <DemoButton onClick={repay} tone="ink" icon={<HandCoins size={16} />} label={t.repay} sub={taka(2000, lang)} disabled={receive <= 0} />
-            <button type="button" onClick={reset} className="grid size-12 place-items-center rounded-2xl border border-line bg-white/70 text-muted transition hover:text-ink active:scale-95" aria-label={t.reset} title={t.reset}>
-              <RotateCcw size={17} />
-            </button>
+            <DemoButton onClick={() => tap("lend")} pressed={pressed === "lend"} tone="emerald" icon={<ArrowUpRight size={16} />} label={t.lend} sub={`+${taka(5000, lang)}`} />
+            <DemoButton onClick={() => tap("borrow")} pressed={pressed === "borrow"} tone="amber" icon={<ArrowDownLeft size={16} />} label={t.borrow} sub={`+${taka(3000, lang)}`} />
+            <DemoButton onClick={() => tap("repay")} pressed={pressed === "repay"} tone="ink" icon={<HandCoins size={16} />} label={t.repay} sub={taka(2000, lang)} />
           </div>
           <p className="sr-only" aria-live="polite">{`${t.receive} ${taka(receive, lang)}. ${t.payRow} ${taka(pay, lang)}.`}</p>
         </div>
@@ -208,15 +239,16 @@ export default function HeroDemo({ t, lang }: { t: Dict["hero"]["demo"]; lang: L
   );
 }
 
-function DemoButton({ onClick, tone, icon, label, sub, disabled }: { onClick: () => void; tone: "emerald" | "amber" | "ink"; icon: React.ReactNode; label: string; sub: string; disabled?: boolean }) {
+function DemoButton({ onClick, tone, icon, label, sub, pressed }: { onClick: () => void; tone: "emerald" | "amber" | "ink"; icon: React.ReactNode; label: string; sub: string; pressed: boolean }) {
   const tones = {
     emerald: "bg-emerald text-white hover:bg-emerald-2",
     amber: "bg-amber text-white hover:brightness-110",
     ink: "bg-ink text-paper hover:bg-ink-2",
   };
   return (
-    <motion.button type="button" onClick={onClick} disabled={disabled} whileTap={{ scale: 0.94 }} whileHover={{ y: -2 }}
-      className={`flex h-12 items-center gap-2 rounded-2xl px-4 text-left shadow-sm transition disabled:opacity-40 ${tones[tone]}`}>
+    <motion.button type="button" onClick={onClick} whileTap={{ scale: 0.94 }} whileHover={{ y: -2 }}
+      animate={pressed ? { scale: 0.93, y: 1 } : { scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 500, damping: 22 }}
+      className={`flex h-12 items-center gap-2 rounded-2xl px-4 text-left shadow-sm transition-[filter,box-shadow] ${pressed ? "ring-4 ring-sun/50 brightness-110" : ""} ${tones[tone]}`}>
       {icon}
       <span className="leading-tight">
         <span className="block text-[13.5px] font-semibold">{label}</span>

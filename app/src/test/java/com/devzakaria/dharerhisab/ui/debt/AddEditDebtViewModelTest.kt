@@ -172,4 +172,71 @@ class AddEditDebtViewModelTest : ViewModelTestBase() {
         val state = viewModel("debtId" to "missing").ready()
         assertThat(state.errors.general).isEqualTo(R.string.error_debt_not_found)
     }
+
+    @Test
+    fun `a phone typed for a new person is saved with that person`() = runTest {
+        val vm = viewModel()
+        vm.ready()
+        vm.setPersonQuery("Nadia")
+        vm.setPersonPhone("০১৭১১-২২৩৩৪৪")
+        vm.setAmount("500")
+        vm.save()
+        val saved = vm.eventFlow.first() as DebtFormEvent.Saved
+
+        val personId = ledger.observeDebtDetail(saved.debtId).first()!!.summary.debt.personId
+        // Bangla digits are stored as ASCII, like on the Edit person screen.
+        assertThat(people.observePerson(personId).first()!!.phone).isEqualTo("01711-223344")
+    }
+
+    @Test
+    fun `an invalid phone for a new person is refused and nothing is saved`() = runTest {
+        val vm = viewModel()
+        vm.ready()
+        vm.setPersonQuery("Nadia")
+        vm.setPersonPhone("abc")
+        vm.setAmount("500")
+        vm.save()
+
+        assertThat(vm.uiState.value.errors.fields).containsKey(com.devzakaria.dharerhisab.domain.ledger.Field.PHONE)
+        assertThat(people.observePeople().first()).isEmpty()
+    }
+
+    @Test
+    fun `the phone field is ignored when an existing person is chosen`() = runTest {
+        val existing = people.addPerson(com.devzakaria.dharerhisab.domain.model.PersonDraft("Rahim")).value()
+        val vm = viewModel()
+        vm.ready()
+        vm.setPersonPhone("abc") // typed earlier for a new name, then an existing person was picked
+        vm.selectPerson(people.observePerson(existing).first()!!)
+        assertThat(vm.uiState.value.willAddNewPerson).isFalse()
+        vm.setAmount("500")
+        vm.save()
+
+        assertThat(vm.eventFlow.first()).isInstanceOf(DebtFormEvent.Saved::class.java)
+        assertThat(people.observePerson(existing).first()!!.phone).isNull()
+    }
+
+    @Test
+    fun `a picked contact who is already a person is reused, not duplicated`() = runTest {
+        val existing = people.addPerson(com.devzakaria.dharerhisab.domain.model.PersonDraft("Rahim Uddin")).value()
+        val vm = viewModel()
+        vm.ready()
+        vm.uiState.first { it.people.isNotEmpty() }
+        vm.pickContact("rahim uddin", "01711000000")
+        assertThat(vm.uiState.value.personId).isEqualTo(existing)
+        assertThat(vm.uiState.value.willAddNewPerson).isFalse()
+    }
+
+    @Test
+    fun `a picked new contact fills the name and phone for the new person`() = runTest {
+        val vm = viewModel()
+        vm.ready()
+        vm.pickContact(" Sumi Akter ", "+880 1811-223344")
+        vm.setAmount("700")
+        vm.save()
+        val saved = vm.eventFlow.first() as DebtFormEvent.Saved
+        val person = people.observePerson(ledger.observeDebtDetail(saved.debtId).first()!!.summary.debt.personId).first()!!
+        assertThat(person.name).isEqualTo("Sumi Akter")
+        assertThat(person.phone).isEqualTo("+880 1811-223344")
+    }
 }

@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.SaveAlt
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,36 +63,39 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = hiltViewModel()) {
     var step by rememberSaveable { mutableIntStateOf(0) }
     val currency by viewModel.currency.collectAsStateWithLifecycle()
 
-    Box(
-        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding(),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Column(
-            Modifier.widthIn(max = 560.dp).fillMaxSize().padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+    // Surface (not a plain background) so texts get onSurface as their default colour in light and dark.
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Box(
+            Modifier.fillMaxSize().safeDrawingPadding(),
+            contentAlignment = Alignment.TopCenter,
         ) {
-            StepDots(step)
             Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 24.dp),
+                Modifier.widthIn(max = 560.dp).fillMaxSize().padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                when (step) {
-                    0 -> LanguageStep(onSelect = viewModel::setLanguage)
-                    1 -> CurrencyStep(currency, viewModel::setCurrency)
-                    else -> PrivacyStep()
+                StepDots(step)
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    when (step) {
+                        0 -> LanguageStep(onSelect = viewModel::setLanguage)
+                        1 -> CurrencyStep(currency, viewModel::setCurrency)
+                        else -> PrivacyStep()
+                    }
                 }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (step > 0) {
-                    TextButton(onClick = { step-- }, modifier = Modifier.heightIn(min = 52.dp)) { Text(stringResource(R.string.action_back)) }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (step > 0) {
+                        TextButton(onClick = { step-- }, modifier = Modifier.heightIn(min = 52.dp)) { Text(stringResource(R.string.action_back)) }
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Button(
+                        onClick = { if (step < 2) step++ else viewModel.finish() },
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.heightIn(min = 52.dp).widthIn(min = 140.dp),
+                    ) { Text(stringResource(if (step < 2) R.string.action_next else R.string.onboarding_get_started)) }
                 }
-                Spacer(Modifier.weight(1f))
-                Button(
-                    onClick = { if (step < 2) step++ else viewModel.finish() },
-                    shape = MaterialTheme.shapes.small,
-                    modifier = Modifier.heightIn(min = 52.dp).widthIn(min = 140.dp),
-                ) { Text(stringResource(if (step < 2) R.string.action_next else R.string.onboarding_get_started)) }
             }
         }
     }

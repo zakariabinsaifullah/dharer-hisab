@@ -97,4 +97,15 @@ class PeopleViewModelsTest : ViewModelTestBase() {
         edit.uiState.first { !it.saving }
         assertThat(edit.uiState.value.errors.fields[Field.EMAIL]).isEqualTo(R.string.error_email_invalid)
     }
+
+    @Test
+    fun `add person can be filled from a picked contact`() = runTest {
+        val add = EditPersonViewModel(SavedStateHandle(), people).tracked()
+        add.fillFromContact("Nusrat Jahan ", "01911-000111")
+        add.save()
+        val saved = add.eventFlow.first() as EditPersonEvent.Saved
+        val person = people.observePerson(saved.personId).first()!!
+        assertThat(person.name).isEqualTo("Nusrat Jahan")
+        assertThat(person.phone).isEqualTo("01911-000111")
+    }
 }

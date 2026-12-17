@@ -33,8 +33,8 @@ android {
         applicationId = "com.devzakaria.dharerhisab"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Every UI test starts from a freshly installed state (no records, no settings, welcome not done).
@@ -65,6 +65,8 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
+            // Play warns about missing native debug symbols: the only .so files come pre-stripped inside
+            // AndroidX (graphics.path, datastore), so there are none to upload. The warning is harmless.
         }
     }
 

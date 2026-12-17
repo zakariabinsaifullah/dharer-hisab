@@ -7,6 +7,7 @@ import com.devzakaria.dharerhisab.R
 import com.devzakaria.dharerhisab.data.settings.SettingsRepository
 import com.devzakaria.dharerhisab.domain.ledger.DebtValidator
 import com.devzakaria.dharerhisab.domain.ledger.Field
+import com.devzakaria.dharerhisab.domain.ledger.PersonValidator
 import com.devzakaria.dharerhisab.domain.ledger.LedgerError
 import com.devzakaria.dharerhisab.domain.ledger.Outcome
 import com.devzakaria.dharerhisab.domain.ledger.ReminderSettings
@@ -45,6 +46,8 @@ data class DebtFormUiState(
     /** Set when an existing person is chosen. When null, [personQuery] is saved as a new person. */
     val personId: String? = null,
     val personQuery: String = "",
+    /** Optional phone number, saved only when a new person is created with this record. */
+    val personPhone: String = "",
     val people: List<Person> = emptyList(),
     val amountText: String = "",
     val currency: String = "BDT",
@@ -145,6 +148,14 @@ class AddEditDebtViewModel @Inject constructor(
     fun setDirection(value: Direction) = edit { it.copy(direction = value) }
     fun setPersonQuery(value: String) = edit { it.copy(personQuery = value, personId = null) }
     fun selectPerson(person: Person) = edit { it.copy(personId = person.id, personQuery = person.name) }
+    fun setPersonPhone(value: String) = edit { it.copy(personPhone = value) }
+
+    /** A contact picked from the phone: reuse the person with that name, or prepare a new one with the number. */
+    fun pickContact(name: String, phone: String?) {
+        val existing = state.value.people.firstOrNull { it.name.equals(name.trim(), ignoreCase = true) }
+        if (existing != null) selectPerson(existing)
+        else edit { it.copy(personId = null, personQuery = name.trim(), personPhone = phone.orEmpty()) }
+    }
     fun setAmount(value: String) = edit { it.copy(amountText = value) }
     fun setCurrency(value: String) = edit { it.copy(currency = value) }
     fun setTransactionDate(value: LocalDate) = edit { it.copy(transactionDate = value) }
@@ -166,6 +177,13 @@ class AddEditDebtViewModel @Inject constructor(
         if (amount is AmountInput.Invalid) fieldErrors[Field.AMOUNT] = amount.reason.messageRes(Field.AMOUNT)
         if (form.personId == null && form.personQuery.isBlank()) {
             fieldErrors[Field.PERSON] = R.string.error_person_required
+        }
+        // A phone typed for a new person must pass the same rules as on the Edit person screen.
+        val newPerson = PersonValidator.normalize(PersonDraft(form.personQuery, phone = form.personPhone.takeIf { form.willAddNewPerson }))
+        if (form.willAddNewPerson) {
+            PersonValidator.validate(newPerson).filter { it.field == Field.PHONE }.forEach {
+                fieldErrors.putIfAbsent(Field.PHONE, it.reason.messageRes(Field.PHONE))
+            }
         }
         val draft = DebtDraft(
             personId = form.personId ?: PENDING_PERSON,
@@ -191,7 +209,7 @@ class AddEditDebtViewModel @Inject constructor(
             // 2. Resolve the person: chosen, matched by exact name, or newly added.
             val personId = form.personId
                 ?: form.people.firstOrNull { it.name.equals(form.personQuery.trim(), ignoreCase = true) }?.id
-                ?: when (val added = people.addPerson(PersonDraft(form.personQuery))) {
+                ?: when (val added = people.addPerson(newPerson)) {
                     is Outcome.Success -> added.value
                     is Outcome.Failure -> return@launch fail(added.errors.map { it.asPersonFieldError() })
                 }

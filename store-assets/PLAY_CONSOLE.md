@@ -54,7 +54,7 @@ Text: `store-assets/listing/en-US.txt`. Add a translation **Bengali – bn-BD** 
 | App icon | `store-assets/icon-512.png` | 512×512 PNG |
 | Feature graphic | `store-assets/feature-graphic.png` | 1024×500 |
 | Phone screenshots (en-US) | `store-assets/screenshots/en-US/01–08.png` | 1080×1920 |
-| Phone screenshots (bn-BD) | `store-assets/screenshots/bn-BD/01–08.png` | 1080×1920 |
+| Phone screenshots (bn-BD) | `store-assets/screenshots/bn-BD/bn-01–bn-08.png` | 1080×1920 |
 
 - App category: **Finance**. Tags: pick the closest to "money manager / personal finance".
 - Contact details: email `zbinsaifullah@gmail.com`, website `https://dharer-hisab.devzakaria.com`. Phone: optional, leave empty.

@@ -65,6 +65,10 @@ class EditPersonViewModel @Inject constructor(
 
     fun setName(value: String) = state.update { it.copy(name = value, errors = FormErrors()) }
     fun setPhone(value: String) = state.update { it.copy(phone = value, errors = FormErrors()) }
+
+    /** Fills name and phone from a contact the user picked. */
+    fun fillFromContact(name: String, phone: String?) =
+        state.update { it.copy(name = name.trim(), phone = phone ?: it.phone, errors = FormErrors()) }
     fun setEmail(value: String) = state.update { it.copy(email = value, errors = FormErrors()) }
     fun setNotes(value: String) = state.update { it.copy(notes = value, errors = FormErrors()) }
 

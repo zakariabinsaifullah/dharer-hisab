@@ -1,7 +1,7 @@
 === TITLE (max 30) ===
 Dharer Hisab: Lending Ledger
 === SHORT DESCRIPTION (max 80) ===
-Track money you lend and borrow, with reminders. Bangla and English. No ads.
+Track money you lend and borrow, with due-date reminders, in Bangla and English.
 === FULL DESCRIPTION (max 4000) ===
 Dharer Hisab (ধারের হিসাব) is a simple, private record book for money you lend to friends and family, and money you borrow from them. It replaces the back page of your notebook: write down who owes whom, tick off repayments as they come, and get a quiet reminder before a due date.
 

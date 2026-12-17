@@ -480,6 +480,33 @@ Estimates are for one experienced developer. Adjust for your situation.
 > Fixed a flaky ViewModel test teardown race. Developer account: personal, name "Zakaria Apps", stopped at the
 > payments-profile/identity step for the owner. **Still to do by the owner:** payments profile + US$25 fee +
 > identity verification, create the upload key (`keytool`, see PLAY_CONSOLE.md §1), then upload to internal testing.
+>
+> **Update 2026-12-17 (later):** developer account verified; app created in Play Console ("Dharer Hisab: Lending
+> Ledger", com.devzakaria.dharerhisab). Upload key created by the owner (~/keys, keystore.properties, both
+> git-ignored); signed AAB verified. All 10 App content declarations saved (privacy policy, no ads, no sign-in,
+> IARC rating Everyone/PEGI 3, 18+, Data safety "no data collected/shared", no advertising ID, not government,
+> no financial features, no health features). Store settings: Finance, email + website. Store listing en-US and
+> bn-BD with 8 localized screenshots each, icon and feature graphic; short description changed to drop "No ads"
+> (Google flags it as promotional). Version 1.0.0 (1) published to **internal testing** (tester list "Owner");
+> opt-in link https://play.google.com/apps/internaltest/4699343194235691214. Download size 2.95 MB. One
+> non-blocking warning: no native debug symbols for library .so files.
+> **Next:** install from the opt-in link, read the pre-launch report, then set up the closed test (12+ testers × 14 days).
+> **1.0.1 (2), 2026-12-17:** fixed unreadable welcome-screen text in dark mode (the screen drew its background
+> without a Surface, so text fell back to black; also added a root Surface for every screen). Checked on the
+> emulator (debug + signed release, en + bn, dark + light), 170 unit tests + UI test pass; published to internal
+> testing. The "no native debug symbols" warning stays: the only .so files are pre-stripped AndroidX libraries.
+> **1.0.2 (3), published to internal testing 2026-12-17 3:48 PM:** Add record shows an optional phone field when the person is
+> new (validated like Edit person; Bangla digits stored as ASCII). "Pick from contacts" on Add record and Add person
+> uses the system contact picker (ACTION_PICK on phone numbers): no READ_CONTACTS permission, only the chosen
+> contact's name and number are read; an existing person with the same name is reused. Privacy policy updated in
+> the app, on the website and in docs/ (dated 17 December 2026). 176 unit tests + UI test pass; checked on debug
+> and signed release builds.
+> **Closed test set up 2026-12-17:** track "Closed testing - Alpha" with 1.0.2 (3), all 177 countries, tester email
+> list "Closed testers" (owner only so far), feedback link https://dharer-hisab.devzakaria.com/contact/. All 16 pending
+> changes (closed release, store listings, declarations, category) sent to Google for review. Join links:
+> https://play.google.com/apps/testing/com.devzakaria.dharerhisab (web) and the store page (Android). Website has a
+> /test page (en + bn) with the steps, buttons and a build-time QR code (verified to decode to the web join link).
+> **Next:** add 15-20 tester Gmails to "Closed testers"; once review passes, keep 12+ opted in for 14 days.
 
 1. Host the privacy policy (en + bn).
 2. Store listing en-US + bn-BD, screenshots (real UI, both languages), feature graphic, icon (adaptive icon + **themed monochrome icon**).

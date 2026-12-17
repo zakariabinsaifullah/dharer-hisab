@@ -24,6 +24,8 @@ import com.devzakaria.dharerhisab.domain.ledger.Field
 import com.devzakaria.dharerhisab.ui.components.CenteredContent
 import com.devzakaria.dharerhisab.ui.components.DetailScaffold
 import com.devzakaria.dharerhisab.ui.components.FormTextField
+import com.devzakaria.dharerhisab.ui.components.PickContactButton
+import com.devzakaria.dharerhisab.ui.components.rememberContactPicker
 
 @Composable
 fun EditPersonScreen(
@@ -48,6 +50,10 @@ fun EditPersonScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val errors = state.errors.fields
+                if (!state.isEdit) {
+                    val pickContact = rememberContactPicker { viewModel.fillFromContact(it.name, it.phone) }
+                    PickContactButton(onClick = pickContact)
+                }
                 FormTextField(state.name, viewModel::setName, stringResource(R.string.person_field_name), error = errors[Field.NAME])
                 FormTextField(
                     state.phone, viewModel::setPhone, stringResource(R.string.person_field_phone),

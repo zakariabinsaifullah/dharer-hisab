@@ -26,6 +26,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.Switch
@@ -63,6 +64,8 @@ import com.devzakaria.dharerhisab.ui.components.DateField
 import com.devzakaria.dharerhisab.ui.components.DetailScaffold
 import com.devzakaria.dharerhisab.ui.components.DropdownField
 import com.devzakaria.dharerhisab.ui.components.FormTextField
+import com.devzakaria.dharerhisab.ui.components.PickContactButton
+import com.devzakaria.dharerhisab.ui.components.rememberContactPicker
 import com.devzakaria.dharerhisab.ui.components.PersonAvatar
 import com.devzakaria.dharerhisab.ui.format.labelRes
 
@@ -122,6 +125,21 @@ private fun DebtForm(state: DebtFormUiState, viewModel: AddEditDebtViewModel) {
         }
 
         PersonPicker(state, viewModel)
+        if (!state.lockedByRepayments) {
+            val pickContact = rememberContactPicker { viewModel.pickContact(it.name, it.phone) }
+            PickContactButton(onClick = pickContact)
+        }
+
+        // Only for a new person: their phone can be saved with this first record.
+        AnimatedVisibility(visible = state.willAddNewPerson) {
+            FormTextField(
+                state.personPhone, viewModel::setPersonPhone, stringResource(R.string.person_field_phone),
+                error = state.errors.fields[Field.PHONE],
+                supportingText = stringResource(R.string.debt_form_new_person_phone_hint),
+                keyboardType = KeyboardType.Phone,
+                modifier = Modifier.testTag("person-phone"),
+            )
+        }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(

@@ -4,9 +4,12 @@ export const SITE = {
   email: "zbinsaifullah@gmail.com",
   // Set this once the app is live on Google Play; until then the site asks people to join the test.
   playUrl: null as string | null,
+  // Closed test on Google Play: only people on the tester list can open these.
+  testWebUrl: "https://play.google.com/apps/testing/com.devzakaria.dharerhisab",
+  testStoreUrl: "https://play.google.com/store/apps/details?id=com.devzakaria.dharerhisab",
   packageName: "com.devzakaria.dharerhisab",
   minAndroid: "8.0",
-  policyUpdated: "2026-12-15",
+  policyUpdated: "2026-12-17",
 };
 
 export type Lang = "en" | "bn";

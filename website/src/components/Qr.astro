@@ -1,0 +1,11 @@
+---
+import QRCode from "qrcode";
+interface Props { value: string; size?: number; label: string }
+const { value, size = 220, label } = Astro.props;
+// Rendered at build time: plain SVG in the page, no image request and no third-party QR service.
+const svg = await QRCode.toString(value, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#10231b", light: "#ffffff" } });
+---
+<div role="img" aria-label={label} class="qr" style={`width:${size}px;height:${size}px`} set:html={svg} />
+<style>
+  .qr :global(svg) { width: 100%; height: 100%; display: block; }
+</style>

@@ -8,7 +8,7 @@ const t = getDict(lang);
 const p = (to: string) => localePath(lang, to);
 const year = new Date().getFullYear();
 const cols = [
-  { h: t.footer.product, links: [[t.nav.features, p("/") + "#features"], [t.footer.tester, p("/") + "#join"], [t.footer.faq, p("/") + "#faq"]] },
+  { h: t.footer.product, links: [[t.nav.features, p("/") + "#features"], [t.footer.tester, p("/test/")], [t.footer.faq, p("/") + "#faq"]] },
   { h: t.footer.help, links: [[t.footer.guide, p("/docs/")], [t.footer.contact, p("/contact/")], [SITE.email, `mailto:${SITE.email}`]] },
   { h: t.footer.legal, links: [[t.footer.privacy, p("/privacy/")]] },
 ];

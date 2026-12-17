@@ -83,6 +83,9 @@
     <string name="debt_edit_title">Edit record</string>
     <string name="debt_form_more_details">More details (due date, category, notes)</string>
     <string name="debt_form_new_person_hint">A new person will be added</string>
+    <string name="debt_form_new_person_phone_hint">Optional. Saved with the new person.</string>
+    <string name="action_pick_contact">Pick from contacts</string>
+    <string name="contact_picker_unavailable">Your phone has no contacts app to pick from.</string>
     <string name="debt_form_locked_hint">Direction and currency can\'t be changed after a repayment is recorded.</string>
     <string name="due_in_one_week">In 1 week</string>
     <string name="due_in_one_month">In 1 month</string>
@@ -288,7 +291,7 @@
     <string name="restore_confirm_body">This backup has %1$s. All records on this phone will be replaced by it. A safety copy of your current records is kept on this phone first.</string>
     <string name="restore_confirm_action">Replace and restore</string>
     <string name="privacy_title">Privacy policy</string>
-    <string name="privacy_updated">Last updated: 15 December 2026</string>
+    <string name="privacy_updated">Last updated: 17 December 2026</string>
     <string name="licences_title">Open-source licences</string>
     <string name="licences_intro">Dharer Hisab is built with these free and open-source components. Thank you to their authors.</string>
     <string name="action_next">Next</string>
@@ -322,7 +325,7 @@
         <item>## What the app stores</item>
         <item>The people you add (a name and, only if you enter them, a phone number, email and notes), your records and repayments, reminder settings, and app preferences such as language and theme. All of it is stored only on this phone, in the app\'s private storage.</item>
         <item>## What the app does not do</item>
-        <item>The app does not collect, send, sell or share your data. It cannot connect to the internet. It does not read your contacts, photos or files. It never contacts the people in your records: reminders are notifications shown only to you, and the Remind button only opens your phone\'s share menu so that you can send a message yourself.</item>
+        <item>The app does not collect, send, sell or share your data. It cannot connect to the internet. It does not read your contacts, photos or files. If you use Pick from contacts, your phone\'s own contact picker gives the app only the one contact you choose (its name and number), which is saved on this phone like any person you type in. It never contacts the people in your records: reminders are notifications shown only to you, and the Remind button only opens your phone\'s share menu so that you can send a message yourself.</item>
         <item>## Backups and exports</item>
         <item>When you choose Back up or Export, the app writes a file to the place you pick, such as your phone or a cloud drive. Where that file goes and who can see it is your choice. If Android backup is turned on for your Google account, Android may include this app\'s data in that backup under Google\'s privacy policy; you can turn this off in your phone\'s settings.</item>
         <item>## Deleting your data</item>

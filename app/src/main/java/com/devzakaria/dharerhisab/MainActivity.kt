@@ -9,6 +9,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -86,14 +90,18 @@ class MainActivity : AppCompatActivity() {
                 CompositionLocalProvider(
                     LocalNumberPrefs provides NumberPrefs(settings?.digits ?: DigitPreference.AUTO, settings?.grouping ?: GroupingStyle.LAKH),
                 ) {
-                    when {
-                        settings == null -> Unit
-                        !settings.onboardingDone -> OnboardingScreen()
-                        else -> DharerHisabAppUi(
-                            snackbarManager = snackbarManager,
-                            deepLink = deepLink,
-                            onDeepLinkHandled = { deepLink = null },
-                        )
+                    // The root Surface gives every screen the theme's background and default text colour,
+                    // so text without an explicit colour is never black on the dark theme.
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        when {
+                            settings == null -> Unit
+                            !settings.onboardingDone -> OnboardingScreen()
+                            else -> DharerHisabAppUi(
+                                snackbarManager = snackbarManager,
+                                deepLink = deepLink,
+                                onDeepLinkHandled = { deepLink = null },
+                            )
+                        }
                     }
                 }
             }

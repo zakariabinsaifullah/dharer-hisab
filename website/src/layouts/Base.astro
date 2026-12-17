@@ -7,7 +7,7 @@ import { localePath, SITE, type Lang } from "../lib/site";
 
 interface Props {
   lang: Lang;
-  page: "home" | "docs" | "privacy" | "contact" | "notFound";
+  page: "home" | "docs" | "privacy" | "contact" | "test" | "notFound";
 }
 const { lang, page } = Astro.props;
 const t = getDict(lang);
